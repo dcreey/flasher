@@ -279,8 +279,16 @@ enum DictionaryIndex {
             ranked.append((0, 0, SearchHit(word: word, diminutive: nil)))
         }
         var formIDs = Set(formWords.map(\.id))
-        // "vernos" / "dámelo" / "hacerlo": a verb with pronouns attached, when it isn't an entry of its own
-        if scope != .english, !q.contains(" "), index.spanish[q] == nil, let attached = Clitics.resolve(q) ?? Clitics.resolveApproximately(q),
+        // "apuñaló" / "hablamos": a conjugated form that isn't a word of its own leads to its verb, ahead of near-spellings
+        if scope != .english, !q.contains(" "), index.spanish[q] == nil {
+            for (word, slots) in VerbForms.verbs(typed: query) where formIDs.insert(word.id).inserted {
+                ranked.append((0, 0, SearchHit(word: word, diminutive: nil, senseNote: formNote(slots: slots, verb: word))))
+            }
+        }
+        // "vernos" / "dámelo" / "hacerlo": a verb with pronouns attached, when it isn't an entry of its own.
+        // A guess at a slipped spelling ("vamanos") gives way to a plural of a real word ("besadas") or a verb form ("apunalo").
+        if scope != .english, !q.contains(" "), index.spanish[q] == nil, formIDs.isEmpty || Clitics.resolve(q) != nil,
+           let attached = Clitics.resolve(q) ?? Clitics.resolveApproximately(q),
            attached.verb.id != diminutive?.base.id, formIDs.insert(attached.verb.id).inserted {
             ranked.append((0, 0, SearchHit(word: attached.verb, diminutive: nil, senseNote: attached.note, attached: attached)))
         }
@@ -398,6 +406,17 @@ enum DictionaryIndex {
                 return $0.language < $1.language
             }
             .map(\.hit)
+    }
+
+    /// "to stab — Pretérito, él / ella / usted": the tenses and persons the typed form is written in (the first two).
+    private static func formNote(slots: [VerbForms.Slot], verb: Word) -> String {
+        let who = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ustedes"]
+        var seen = Set<String>()
+        let readings = slots.compactMap { slot -> String? in
+            let reading = slot.tense == .imperative ? slot.tense.title : slot.tense.title + (slot.person < who.count ? ", " + who[slot.person] : "")
+            return seen.insert(reading).inserted ? reading : nil
+        }
+        return "\(verb.english) — " + readings.prefix(2).joined(separator: " or ")
     }
 
     /// Lower is better: each later meaning costs about as much as the word being three times rarer.

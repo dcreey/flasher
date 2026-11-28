@@ -5,7 +5,7 @@ struct FlasherApp: App {
     init() {
         Self.skipWelcomeForExistingUsers()
         // Load the bundled dictionary and build the search index before the first search
-        Task.detached(priority: .utility) { DictionaryIndex.warmUp(); _ = Extras.shared; _ = VerbForms.index }
+        Task.detached(priority: .utility) { DictionaryIndex.warmUp(); _ = Extras.shared; _ = VerbForms.index; VerbForms.warmUp() }
     }
 
     /// The welcome walkthrough is for new installs only. An update over an install that already saved anything

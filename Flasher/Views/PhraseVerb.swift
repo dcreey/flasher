@@ -50,6 +50,36 @@ enum VerbForms {
         let words = slots.compactMap { Lexicon.shared.wordsByID[$0.infinitive] }
         return words.sorted { ($0.spanish.contains(" ") ? 1 : 0, $0.order) < ($1.spanish.contains(" ") ? 1 : 0, $1.order) }
     }
+    /// Forms with an accent or ñ, spelled without them → the forms ("apunalo" → apuñaló), for people who type without accents.
+    private static let accentFree: [String: [String]] = {
+        var map: [String: [String]] = [:]
+        for form in built.forms.keys where form.utf8.contains(where: { $0 > 127 }) { map[form.searchKey, default: []].append(form) }
+        return map
+    }()
+
+    /// Builds the accent-free table ahead of the first search.
+    static func warmUp() { _ = accentFree.count }
+
+    /// The verbs a typed conjugated form belongs to ("apuñaló", or "apunalo" without the accents), the plain verb first,
+    /// each with every tense and person the form is written in. At most `limit` verbs.
+    static func verbs(typed: String, limit: Int = 3) -> [(word: Word, slots: [Slot])] {
+        let lower = typed.lowercased()
+        var forms = index[lower] != nil ? [lower] : []
+        // Accent-free spelling: the forms with accents are tried too, but an ñ typed as an n must not turn año into a verb
+        if forms.isEmpty, !lower.contains("ñ") { forms = accentFree[lower.searchKey] ?? [] }
+        var order: [String] = []
+        var slotsByVerb: [String: [Slot]] = [:]
+        for form in forms {
+            for slot in index[form] ?? [] {
+                if slotsByVerb[slot.infinitive] == nil { order.append(slot.infinitive) }
+                slotsByVerb[slot.infinitive, default: []].append(slot)
+            }
+        }
+        let found = order.compactMap { name in Lexicon.shared.wordsByID[name].map { (word: $0, slots: slotsByVerb[name] ?? []) } }
+            .sorted { ($0.word.spanish.contains(" ") ? 1 : 0, $0.word.order) < ($1.word.spanish.contains(" ") ? 1 : 0, $1.word.order) }
+        return Array(found.prefix(limit))
+    }
+
     /// Every participle and gerund as written ("tenido", "viendo"), which the form index doesn't hold.
     static var nonFiniteForms: Set<String> { built.participles }
     /// Participle as written → its verb ("comido" → comer, "dicho" → decir).

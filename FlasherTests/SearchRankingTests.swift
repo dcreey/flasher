@@ -55,4 +55,25 @@ final class SearchRankingTests: XCTestCase {
         XCTAssertLessThan(average, 0.25, "average search took \(Int(average * 1000)) ms")
         print("SEARCH_AVERAGE_MS \(Int(average * 1000))")
     }
+
+    /// A conjugated form that isn't a word of its own leads to its verb, with or without the accents.
+    func testConjugatedFormsFindTheirVerbFirst() {
+        XCTAssertEqual(top("apuñaló", 1).first, "apuñalar")
+        XCTAssertEqual(top("apunalo", 1).first, "apuñalar")
+        let note = DictionaryIndex.search("apuñaló", scope: .all).first?.senseNote ?? ""
+        XCTAssertTrue(note.contains("Pretérito, él / ella / usted"), note)
+        XCTAssertEqual(top("apuñalaron", 1).first, "apuñalar")
+        XCTAssertEqual(top("hablamos", 1).first, "hablar")
+        // A word that is also a form keeps its own entry first
+        XCTAssertEqual(top("casa", 1).first, "casa")
+        XCTAssertEqual(top("año", 1).first, "año")
+    }
+
+    func testMexicanWordsAreInTheDictionary() {
+        XCTAssertEqual(top("besada", 1).first, "besada")
+        XCTAssertEqual(top("besadas", 1).first, "besada")
+        XCTAssertEqual(top("gamuza", 1).first, "gamuza")
+        XCTAssertEqual(DictionaryIndex.search("suede", scope: .english).prefix(3).map(\.word.spanish).contains("gamuza"), true)
+        XCTAssertTrue(Lexicon.shared.meanings(for: "gamuza").first?.senses.first?.fromMexico == true)
+    }
 }
