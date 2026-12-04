@@ -1,0 +1,317 @@
+entrecruzar	entrecruzamiento		medium	action
+golfear			none	none
+mondar			none	none
+desvalorizar	desvalorización		high	action
+empachar	empacho		high	action
+reforestar	reforestación		high	action
+trasquilar	trasquila	trasquilón	medium	action
+englobar			none	none
+muestrear	muestreo		high	action
+centrifugar	centrifugación		high	action
+emborronar	borrón		medium	result
+renderizar	renderizado	renderización	medium	action
+ofrendar	ofrenda		high	result
+mullir			none	none
+encasquetar			none	none
+rapiñar	rapiña		high	action
+cecear	ceceo		high	action
+comisar	comiso	decomiso	high	action
+tangar			none	none
+rolar			none	none
+recodificar	recodificación		high	action
+cejar			none	none
+interaccionar	interacción		high	action
+adobar	adobo		high	action
+allegar			none	none
+ocluir	oclusión		high	action
+descorrer			none	none
+destazar			none	none
+ilegalizar	ilegalización		medium	action
+hostiar			none	none
+lalar			none	none
+tabular	tabulación		high	action
+apear	apeo		medium	action
+esponjar			none	none
+guarnecer	guarnición		high	action
+parodiar	parodia		high	result
+libar	libación		medium	action
+rasquetear			none	none
+restallar	restallido		medium	action
+sextear	sexteo		medium	action
+ovacionar	ovación		high	action
+enternecer	enternecimiento		medium	action
+emplumar			none	none
+calcinar	calcinación		high	action
+fungir			none	none
+encapsular	encapsulación	encapsulamiento	high	action
+compactar	compactación		high	action
+indexar	indexación		high	action
+desinformar	desinformación		high	action
+descriminalizar	descriminalización		medium	action
+contemporizar	contemporización		high	action
+expender	expendio		high	action
+maniatar			none	none
+descalabrar	descalabro		medium	action
+ensangrentar			none	none
+parlar			none	none
+rebañar			none	none
+recatar	recato		low	action
+reacondicionar	reacondicionamiento		high	action
+refractar	refracción		high	action
+desdramatizar	desdramatización		medium	action
+zorrear			none	none
+convalidar	convalidación		high	action
+engarzar	engarce		high	action
+asquear	asco		medium	result
+despiezar	despiece		high	action
+extasiar	éxtasis		medium	result
+tacklear			none	none
+añejar	añejamiento		high	action
+sincerar	sinceramiento		medium	action
+cuadriplicar			none	none
+deshelar	deshielo		high	action
+sobrevalorar	sobrevaloración		high	action
+dulcificar	dulcificación		low	action
+privilegiar	privilegio		medium	result
+propugnar			none	none
+afear			none	none
+rebozar			none	none
+sustanciar	sustanciación		medium	action
+encular			none	none
+emparedar	emparedamiento		medium	action
+contonear	contoneo		high	action
+encorvar	encorvadura		low	action
+esperanzar			none	none
+cualificar	cualificación		high	action
+relamer			none	none
+compatibilizar	compatibilización		low	action
+remachar	remache		high	action
+estacar			none	none
+arramblar			none	none
+revalorizar	revalorización		high	action
+crispar	crispación		high	action
+sindicalizar	sindicalización		high	action
+muñir			none	none
+hermanar	hermanamiento		high	action
+chapurrear			none	none
+entretejer	entretejido		low	result
+uncir			none	none
+guillotinar			none	none
+pichar			none	none
+sobrealimentar	sobrealimentación		high	action
+bocetar	boceto		high	result
+censar	censo		high	action
+fraccionar	fraccionamiento	fracción	high	action
+editorializar			none	none
+impacientar			none	none
+pepenar	pepena		high	action
+escabechar	escabeche		high	result
+arrostrar			none	none
+sondar	sondeo	sonda	high	action
+deglutir	deglución		high	action
+apremiar	apremio		high	action
+lacerar	laceración		high	action
+instrumentar	instrumentación		high	action
+imposibilitar	imposibilidad		low	result
+decelerar	deceleración		high	action
+mimetizar	mimetización	mimetismo	high	action
+aguijonear	aguijonazo	aguijoneo	medium	action
+personarse			none	none
+tajar	tajo	tajada	high	action
+descreer	descreimiento		high	action
+desunir	desunión		high	action
+cucharear			none	none
+relocalizar	relocalización		high	action
+antedatar			none	none
+entintar			none	none
+domiciliar	domiciliación		high	action
+desinstalar	desinstalación		high	action
+coprotagonizar	coprotagonista		low	agent
+contornear	contorneo		medium	action
+parcelar	parcelación		high	action
+contrademandar	contrademanda		high	result
+procrastinar	procrastinación		high	action
+bascular	basculación		medium	action
+deshollinar	deshollinador		medium	agent
+aromatizar	aromatización		medium	action
+traquetear	traqueteo		high	action
+gorrear			none	none
+franquiciar	franquicia		medium	result
+melgar			none	none
+sobreescribir	sobreescritura		high	action
+descasar			none	none
+transponer	transposición		high	action
+feminizar	feminización		high	action
+desmotar			none	none
+rebautizar			none	none
+pendejear			none	none
+desbalancear	desbalance		medium	result
+espeluznar			none	none
+espetar			none	none
+arreciar			none	none
+chamullar	chamullo		medium	action
+dinamizar	dinamización		high	action
+espumar			none	none
+adueñar			none	none
+descompensar	descompensación		high	action
+decolorar	decoloración		high	action
+miar	maullido		medium	result
+agujerar	agujero		high	result
+infantilizar	infantilización		high	action
+desencantar	desencanto		high	result
+mariposear	mariposeo		medium	action
+interpolar	interpolación		high	action
+remozar	remozamiento		medium	action
+reequilibrar	reequilibrio		medium	action
+acuatizar	acuatizaje		high	action
+departir			none	none
+cristianizar	cristianización		high	action
+permutar	permuta	permutación	high	action
+salmodiar	salmodia		high	result
+sistematizar	sistematización		high	action
+acopiar	acopio		high	action
+romancear			none	none
+endilgar			none	none
+vivenciar	vivencia		high	result
+extralimitarse	extralimitación		high	action
+asacar			none	none
+desacatar	desacato		high	action
+castañear	castañeteo	castañeo	medium	action
+recircular	recirculación		high	action
+descalzar			none	none
+biopsiar	biopsia		high	result
+reatar			none	none
+desanudar			none	none
+estelarizar			none	none
+referenciar	referencia		medium	result
+reprocesar	reprocesamiento		high	action
+desembarazar	desembarazo		medium	action
+apiadar			none	none
+jaquear	jaque	jaqueo	medium	action
+cambar			none	none
+resembrar	resiembra		high	action
+vigorizar	vigorización		low	action
+mantear	manteo		high	action
+desconchar	desconchón		medium	result
+garpar			none	none
+dimensionar	dimensionamiento		medium	action
+cliquear	clic	cliqueo	medium	action
+experienciar	experiencia		medium	result
+desatorar			none	none
+reurbanizar	reurbanización		high	action
+acogotar			none	none
+machar			none	none
+abajar			none	none
+candar			none	none
+rellamar	rellamada		high	action
+mitificar	mitificación		high	action
+despoblar	despoblación		high	action
+relativizar	relativización		medium	action
+malvivir			none	none
+trastabillar	trastabillón		low	action
+vulgarizar	vulgarización		high	action
+apenar	pena		medium	result
+enraizar	enraizamiento		medium	action
+atestar			none	none
+sajar	sajadura		medium	action
+aclimatar	aclimatación		high	action
+atrincherar	atrincheramiento		high	action
+emputar			none	none
+sablear	sablazo		high	action
+buitrear			none	none
+jimar	jima		high	action
+descerebrar	descerebración		high	action
+ratear	ratería		medium	action
+autocontrolarse	autocontrol		high	action
+ennoblecer	ennoblecimiento		high	action
+solemnizar	solemnización		medium	action
+friccionar	fricción		high	action
+defenestrar	defenestración		high	action
+objetivar	objetivación		high	action
+alambrar	alambrado		high	result
+querellarse	querella		high	action
+redimensionar	redimensionamiento		medium	action
+apantallar			none	none
+renquear			none	none
+reaprovisionar	reaprovisionamiento		high	action
+trompear	trompada	trompazo	high	action
+culiar			none	none
+draftear			none	none
+accidentar	accidente		high	result
+reimaginar			none	none
+trolear	troleo		high	action
+carraspear	carraspeo		high	action
+varar	varadura	varada	medium	action
+apolillar			none	none
+reaplicar	reaplicación		medium	action
+grafitear	grafiti		medium	result
+cosquillear	cosquilleo		high	action
+repagar			none	none
+tercerizar	tercerización		high	action
+repiquetear	repiqueteo		high	action
+palmotear	palmoteo		high	action
+desensillar			none	none
+escachar			none	none
+bifurcar	bifurcación		high	action
+fintar	finta		high	action
+acuartelar	acuartelamiento		high	action
+parear	emparejamiento		low	action
+holgar	holganza		high	action
+elucubrar	elucubración		high	action
+descambiar			none	none
+demarcar	demarcación		high	action
+apasionar	apasionamiento		high	action
+esponsorizar	esponsorización		high	action
+repugnar	repugnancia		high	action
+discontinuar	discontinuación	discontinuidad	medium	action
+brutalizar	brutalización		low	action
+bruñir	bruñido		medium	result
+impostar	impostación		high	action
+desaconsejar			none	none
+exceptuar	excepción		medium	action
+encumbrar	encumbramiento		high	action
+zapear	zapeo		high	action
+hipar	hipo		high	action
+rebalsar	rebalse		medium	action
+amantar			none	none
+culpabilizar	culpabilización		high	action
+autodenominarse			none	none
+petardear	petardeo		medium	action
+desacordar			none	none
+matonear	matonería		medium	action
+gratinar	gratinado		high	result
+envilecer	envilecimiento		high	action
+aglomerar	aglomeración		high	action
+naturalizar	naturalización		high	action
+estregar			none	none
+indigestar	indigestión		high	action
+descongestionar	descongestión	descongestionamiento	medium	action
+reocupar	reocupación		low	action
+sobrerreaccionar	sobrerreacción		medium	action
+realquilar	realquiler		medium	action
+madrear	madriza		medium	action
+inhumar	inhumación		high	action
+rebalancear	rebalanceo		high	action
+pifiar	pifia		high	result
+desensamblar	desensamblaje		high	action
+remecer	remezón		medium	action
+racanear			none	none
+huevear			none	none
+deshilar	deshilado		medium	action
+concernir			none	none
+involucionar	involución		high	action
+desperdigar			none	none
+curvear			none	none
+sobrevaluar	sobrevaluación		high	action
+fidelizar	fidelización		high	action
+filar			none	none
+musitar			none	none
+revalorar	revaloración		high	action
+zanganear			none	none
+divergir	divergencia		high	action
+recombinar	recombinación		high	action
+barbar			none	none
+antojar	antojo		high	result
+cooptar	cooptación		high	action
+recepcionar	recepción		medium	action
+encrespar	encrespamiento		medium	action

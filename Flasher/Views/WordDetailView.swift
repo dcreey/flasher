@@ -437,19 +437,18 @@ struct WordDetailView: View {
     }
 
     /// The nouns that go with a verb page's verb: beber → la bebida.
-    private var verbNouns: [VerbNouns.Noun] { VerbNouns.nouns(for: word) }
+    private var verbNouns: [Word] { VerbNouns.nouns(for: word) }
 
     private var verbNounSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionTitle("Noun (sustantivo)")
             VStack(spacing: 0) {
-                ForEach(verbNouns, id: \.word.id) { noun in
-                    NavigationLink(value: SearchHit(word: noun.word, diminutive: nil)) {
-                        relatedRow(RelatedItem(text: noun.word.spanish, english: noun.word.english, linked: noun.word,
-                                               tag: "noun", color: .blue), showsChevron: true)
+                ForEach(verbNouns) { noun in
+                    NavigationLink(value: SearchHit(word: noun, diminutive: nil)) {
+                        relatedRow(RelatedItem(text: noun.spanish, english: noun.english, linked: noun, tag: "noun", color: .blue), showsChevron: true)
                     }
                     .buttonStyle(.plain)
-                    if noun.word.id != verbNouns.last?.word.id { Divider() }
+                    if noun.id != verbNouns.last?.id { Divider() }
                 }
             }
         }

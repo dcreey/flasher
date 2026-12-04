@@ -63134,3 +63134,299 @@ W	qué rico	phrase		90000	how delicious; how nice — ¡Qué rico huele! = It sm
 W	qué susto	phrase		90000	what a scare — ¡Qué susto me diste! = You gave me such a scare!
 W	qué alivio	phrase		90000	what a relief — ¡Qué alivio! = What a relief!
 W	qué padre	phrase		40000	§how cool; how great — ¡Qué padre está tu casa! = Your house is so cool!
+W	sobrevivencia	noun	f	480000	survival
+W	borradura	noun	f	480000	erasure, smudge
+W	fregadura	noun	f	480000	scrubbing; nuisance, setback
+W	desenterramiento	noun	m	480000	digging up, exhumation
+W	desempaque	noun	m	480000	unpacking
+W	costeo	noun	m	480000	costing, calculation of costs
+W	tranquilización	noun	f	480000	calming, reassurance
+W	volcadura	noun	f	480000	overturning, rollover
+W	deambulación	noun	f	480000	wandering, walking about
+W	engendramiento	noun	m	480000	begetting, engendering
+W	salvaguarda	noun	f	480000	safeguard, protection
+W	remonte	noun	m	480000	climb, uphill ascent; ski lift
+W	arremetida	noun	f	480000	onslaught, charge
+W	falseamiento	noun	m	480000	falsification, distortion
+W	halón	noun	m	480000	pull, tug
+W	desenredo	noun	m	480000	untangling
+W	rechinamiento	noun	m	480000	creaking, squeaking, grinding
+W	ondeo	noun	m	480000	waving, rippling
+W	agilización	noun	f	480000	speeding up, streamlining
+W	diferimiento	noun	m	480000	deferral, postponement
+W	tostadura	noun	f	480000	toasting, roasting
+W	anteposición	noun	f	480000	placing before, precedence
+W	arribada	noun	f	480000	arrival (of a ship), putting into port
+W	formalización	noun	f	480000	formalization, making official
+W	restregamiento	noun	m	480000	hard rubbing, scrubbing
+W	dilucidación	noun	f	480000	elucidation, clarifying
+W	inculcación	noun	f	480000	instilling, inculcation
+W	desmembramiento	noun	m	480000	dismemberment, breaking up
+W	sobada	noun	f	480000	rubbing, massage; beating
+W	sobo	noun	m	480000	rubbing, massage, rubdown
+W	monopolización	noun	f	480000	monopolization
+W	deshabilitación	noun	f	480000	disabling, deactivation
+W	desposorio	noun	m	480000	betrothal, wedding
+W	cotorreo	noun	m	480000	chatter, gossip
+W	desparramo	noun	m	480000	spilling, scattering, mess
+W	desparramamiento	noun	m	480000	spilling, scattering
+W	trasnoche	noun	m	480000	staying up all night
+W	transigencia	noun	f	480000	compromise, willingness to yield
+W	hojeada	noun	f	480000	leafing through, skim
+W	desenganche	noun	m	480000	unhooking, disconnection
+W	reseteo	noun	m	480000	reset, resetting
+W	mangoneo	noun	m	480000	bossing around, meddling
+W	deshuese	noun	m	480000	boning, deboning
+W	vacaciones	noun	f	480000	vacation, holidays
+W	desatasco	noun	m	480000	unclogging
+W	vociferación	noun	f	480000	shouting, loud outcry
+W	dignificación	noun	f	480000	dignifying, ennoblement
+W	refregón	noun	m	480000	hard rub, scrub
+W	malogro	noun	m	480000	failure, waste, frustration
+W	compaginación	noun	f	480000	combining, reconciling, layout
+W	espolvoreo	noun	m	480000	dusting, sprinkling
+W	vitoreo	noun	m	480000	cheering, acclaim
+W	subsanación	noun	f	480000	remedying, correction (of an error)
+W	drible	noun	m	480000	dribble (in sports)
+W	desafinación	noun	f	480000	being out of tune
+W	trivialización	noun	f	480000	trivialization
+W	reculada	noun	f	480000	backing off, retreat
+W	subarriendo	noun	m	480000	sublease, subletting
+W	flameo	noun	m	480000	flapping, fluttering (of flags)
+W	acobardamiento	noun	m	480000	cowering, loss of nerve
+W	curtimiento	noun	m	480000	tanning (of hides)
+W	apedreamiento	noun	m	480000	stoning
+W	apedreo	noun	m	480000	stoning, pelting with stones
+W	cavilación	noun	f	480000	brooding, deep pondering
+W	agudización	noun	f	480000	worsening, sharpening
+W	callejeo	noun	m	480000	wandering the streets
+W	arrinconamiento	noun	m	480000	cornering, shelving
+W	desembalaje	noun	m	480000	unpacking
+W	reflotamiento	noun	m	480000	refloating, revival
+W	pernoctación	noun	f	480000	overnight stay
+W	rumiación	noun	f	480000	rumination, chewing the cud
+W	tiritona	noun	f	480000	shivering fit
+W	baleo	noun	m	480000	shooting, gunfire
+W	capadura	noun	f	480000	castration, neutering
+W	intercalación	noun	f	480000	insertion, interspersing
+W	ofuscamiento	noun	m	480000	bewilderment, clouding of the mind
+W	desmenuzamiento	noun	m	480000	crumbling, breaking into bits
+W	ensalzamiento	noun	m	480000	praising, exaltation
+W	ahuecamiento	noun	m	480000	hollowing out, fluffing up
+W	desfloración	noun	f	480000	deflowering
+W	enardecimiento	noun	m	480000	inflaming, arousing of passion
+W	atoro	noun	m	480000	jam, blockage
+W	atorón	noun	m	480000	jam, traffic jam
+W	amoldamiento	noun	m	480000	adaptation, molding
+W	recálculo	noun	m	480000	recalculation
+W	amansamiento	noun	m	480000	taming
+W	direccionamiento	noun	m	480000	routing, addressing
+W	reimplante	noun	m	480000	reimplantation
+W	fructificación	noun	f	480000	bearing fruit, fruition
+W	relegación	noun	f	480000	relegation, banishment
+W	empequeñecimiento	noun	m	480000	diminishing, belittling
+W	apisonamiento	noun	m	480000	compacting, rolling (of ground)
+W	fulminación	noun	f	480000	striking down, destruction
+W	medro	noun	m	480000	improvement, advancement, prosperity
+W	sobrescritura	noun	f	480000	overwriting
+W	voceo	noun	m	480000	shouting; use of "vos"
+W	contextualización	noun	f	480000	contextualization
+W	asolamiento	noun	m	480000	devastation
+W	atontamiento	noun	m	480000	dazed state, stupefaction
+W	recalada	noun	f	480000	landfall, arrival at a port
+W	reentrada	noun	f	480000	re-entry
+W	atosigamiento	noun	m	480000	harassment, pestering
+W	infravaloración	noun	f	480000	undervaluation
+W	decrecimiento	noun	m	480000	decrease, decline
+W	cercenamiento	noun	m	480000	cutting off, curtailment
+W	manoteo	noun	m	480000	flailing of the hands
+W	tuneo	noun	m	480000	car customizing, tuning
+W	reintento	noun	m	480000	retry
+W	ejemplificación	noun	f	480000	exemplification, illustrating with examples
+W	carneada	noun	f	480000	slaughtering, butchering
+W	insensibilización	noun	f	480000	numbing, desensitization
+W	descarrío	noun	m	480000	going astray
+W	reenfoque	noun	m	480000	refocusing
+W	reformateo	noun	m	480000	reformatting
+W	desbroce	noun	m	480000	clearing of brush
+W	desbrozo	noun	m	480000	clearing of brush
+W	deshoje	noun	m	480000	stripping of leaves
+W	canibalización	noun	f	480000	cannibalization
+W	carreteo	noun	m	480000	taxiing (of an aircraft)
+W	renguera	noun	f	480000	limp, lameness
+W	desatraque	noun	m	480000	undocking, casting off
+W	oficialización	noun	f	480000	making official
+W	tironeo	noun	m	480000	repeated tugging
+W	ladeo	noun	m	480000	tilting, leaning to one side
+W	encajonamiento	noun	m	480000	boxing in, channeling
+W	acaecimiento	noun	m	480000	occurrence, event
+W	atomización	noun	f	480000	atomization, fragmentation
+W	romantización	noun	f	480000	romanticization
+W	anegamiento	noun	m	480000	flooding, swamping
+W	apabullamiento	noun	m	480000	overwhelming, crushing
+W	desligamiento	noun	m	480000	detachment, separation
+W	desagote	noun	m	480000	draining
+W	escaldadura	noun	f	480000	scald, scalding
+W	paladeo	noun	m	480000	savoring, tasting slowly
+W	federalización	noun	f	480000	federalization
+W	desfogue	noun	m	480000	venting, release (of anger, pressure)
+W	expurgo	noun	m	480000	purging, expurgation
+W	denotación	noun	f	480000	denotation
+W	vilipendio	noun	m	480000	vilification, contempt
+W	reaprendizaje	noun	m	480000	relearning
+W	chachara	noun	f	480000	idle chatter
+W	reúso	noun	m	480000	reuse
+W	reedificación	noun	f	480000	rebuilding
+W	volanteo	noun	m	480000	handing out flyers
+W	frivolización	noun	f	480000	trivialization
+W	resquebrajamiento	noun	m	480000	cracking, splitting
+W	resquebrajadura	noun	f	480000	crack, fissure
+W	entrechoque	noun	m	480000	clash, collision
+W	trasquila	noun	f	480000	shearing
+W	trasquilón	noun	m	480000	bad haircut, shearing cut
+W	ilegalización	noun	f	480000	banning, making illegal
+W	enternecimiento	noun	m	480000	softening of feeling, tenderness
+W	desdramatización	noun	f	480000	toning down, defusing drama
+W	sinceramiento	noun	m	480000	coming clean, adjustment to reality
+W	sustanciación	noun	f	480000	substantiation, processing (of a legal case)
+W	emparedamiento	noun	m	480000	walling in, confinement
+W	aguijoneo	noun	m	480000	prodding, goading
+W	desinstalación	noun	f	480000	uninstallation
+W	contorneo	noun	m	480000	swaying, wiggling
+W	basculación	noun	f	480000	tilting, swinging
+W	aromatización	noun	f	480000	scenting, flavoring
+W	chamullo	noun	m	480000	fib, smooth talk
+W	dinamización	noun	f	480000	energizing, boosting
+W	infantilización	noun	f	480000	infantilization, treating like a child
+W	mariposeo	noun	m	480000	flirting around, fluttering
+W	remozamiento	noun	m	480000	renovation, facelift
+W	reequilibrio	noun	m	480000	rebalancing
+W	cristianización	noun	f	480000	christianization
+W	permuta	noun	f	480000	exchange, swap
+W	desembarazo	noun	m	480000	ease, freedom of manner
+W	jaqueo	noun	m	480000	hacking
+W	resiembra	noun	f	480000	reseeding, replanting
+W	desconchón	noun	m	480000	chipped or peeled patch
+W	dimensionamiento	noun	m	480000	sizing, scaling
+W	rellamada	noun	f	480000	redial, call back
+W	relativización	noun	f	480000	relativization, putting in perspective
+W	vulgarización	noun	f	480000	popularization; vulgarization
+W	sajadura	noun	f	480000	lancing, incision
+W	ennoblecimiento	noun	m	480000	ennoblement
+W	solemnización	noun	f	480000	solemnization
+W	redimensionamiento	noun	m	480000	resizing
+W	varadura	noun	f	480000	running aground, beaching
+W	tercerización	noun	f	480000	outsourcing
+W	zapeo	noun	m	480000	channel surfing
+W	rebalse	noun	m	480000	overflow
+W	culpabilización	noun	f	480000	blaming, making someone feel guilty
+W	petardeo	noun	m	480000	backfiring, popping
+W	descongestionamiento	noun	m	480000	decongestion, relieving congestion
+W	realquiler	noun	m	480000	subletting
+W	rebalanceo	noun	m	480000	rebalancing
+W	sobrevaluación	noun	f	480000	overvaluation
+W	encrespamiento	noun	m	480000	curling, ruffling, roughening
+W	autoinculpación	noun	f	480000	self-incrimination
+W	desconvocatoria	noun	f	480000	calling off (of a strike or event)
+W	enmohecimiento	noun	m	480000	molding, rusting
+W	trasluchada	noun	f	480000	gybe (sailing)
+W	relampagueo	noun	m	480000	flashing, lightning flashes
+W	judaización	noun	f	480000	judaization
+W	embobamiento	noun	m	480000	being spellbound, dazed
+W	encanecimiento	noun	m	480000	graying of hair
+W	instilación	noun	f	480000	instillation
+W	despeñamiento	noun	m	480000	hurling down a cliff
+W	magreo	noun	m	480000	groping, fondling
+W	reencauzamiento	noun	m	480000	redirecting, getting back on track
+W	reembarque	noun	m	480000	reshipment, reembarkation
+W	desparasitación	noun	f	480000	deworming
+W	empotramiento	noun	m	480000	embedding, building in
+W	baldeo	noun	m	480000	hosing down, swabbing
+W	esquilmo	noun	m	480000	harvest yield; exhaustion of soil
+W	reenganche	noun	m	480000	reenlistment, reconnection
+W	amalgamación	noun	f	480000	amalgamation
+W	autoproclamación	noun	f	480000	self-proclamation
+W	jineteo	noun	m	480000	horse riding, bronco riding
+W	balaceo	noun	m	480000	shooting, gunfire
+W	inactivación	noun	f	480000	inactivation, deactivation
+W	pololeo	noun	m	480000	dating, courtship (Chile)
+W	enflaquecimiento	noun	m	480000	weight loss, thinning
+W	desobstrucción	noun	f	480000	unblocking, clearing
+W	elucidación	noun	f	480000	elucidation
+W	desinflamación	noun	f	480000	reduction of inflammation
+W	fluoración	noun	f	480000	fluoridation
+W	escrituración	noun	f	480000	drawing up of a deed
+W	cosificación	noun	f	480000	objectification, reification
+W	computarización	noun	f	480000	computerization
+W	deslinde	noun	m	480000	demarcation, marking boundaries
+W	imantación	noun	f	480000	magnetization
+W	repolarización	noun	f	480000	repolarization
+W	satanización	noun	f	480000	demonization
+W	esquematización	noun	f	480000	outlining, schematization
+W	deslucimiento	noun	m	480000	tarnishing, loss of shine
+W	empalago	noun	m	480000	cloying sweetness, sickly feeling
+W	deslustre	noun	m	480000	tarnishing, dulling
+W	corcovo	noun	m	480000	buck, bounding leap
+W	prefiguración	noun	f	480000	prefiguration, foreshadowing
+W	amurallamiento	noun	m	480000	walling in, fortifying with walls
+W	refundición	noun	f	480000	recasting, remelting; revision
+W	calafateo	noun	m	480000	caulking
+W	prorrateo	noun	m	480000	proration, proportional division
+W	desengrase	noun	m	480000	degreasing
+W	preconización	noun	f	480000	advocating, recommending
+W	refulgencia	noun	f	480000	brilliance, radiance
+W	denuesto	noun	m	480000	insult, affront
+W	revalidación	noun	f	480000	revalidation, recognition of a degree
+W	encharcamiento	noun	m	480000	flooding, forming of puddles
+W	cohibición	noun	f	480000	inhibition, restraint
+W	reconcentración	noun	f	480000	reconcentration, intense focusing
+W	masculinización	noun	f	480000	masculinization
+W	afrancesamiento	noun	m	480000	frenchification
+W	entalladura	noun	f	480000	notch, carving
+W	sojuzgamiento	noun	m	480000	subjugation
+W	huroneo	noun	m	480000	prying, snooping
+W	autopublicación	noun	f	480000	self-publishing
+W	notarización	noun	f	480000	notarization
+W	desmotivación	noun	f	480000	loss of motivation
+W	asechanza	noun	f	480000	snare, ambush, trap
+W	resello	noun	m	480000	restamping, second stamp
+W	alcoholización	noun	f	480000	alcoholization
+W	enrarecimiento	noun	m	480000	rarefaction, tainting of the air
+W	combadura	noun	f	480000	warping, bulge
+W	increpación	noun	f	480000	scolding, rebuke
+W	entibación	noun	f	480000	shoring up (mines, trenches)
+W	novación	noun	f	480000	novation (legal)
+W	resane	noun	m	480000	patching, filling (of walls)
+W	foliación	noun	f	480000	numbering of pages; foliage
+W	mateada	noun	f	480000	mate-drinking session
+W	encarte	noun	m	480000	insert (in a publication)
+W	empantanamiento	noun	m	480000	bogging down, flooding
+W	ritualización	noun	f	480000	ritualization
+W	choteo	noun	m	480000	mockery, joking around
+W	culturización	noun	f	480000	acculturation, cultural education
+W	vapeo	noun	m	480000	vaping
+W	recompilación	noun	f	480000	recompilation
+W	abanderamiento	noun	m	480000	registering a ship; standard-bearing
+W	anquilosamiento	noun	m	480000	stagnation, ankylosis
+W	fenecimiento	noun	m	480000	passing away, death
+W	culebreo	noun	m	480000	slithering, zigzagging
+W	desbaste	noun	m	480000	roughing out, rough shaping
+W	deshinchamiento	noun	m	480000	deflation, going down of swelling
+W	efectivización	noun	f	480000	making effective, cashing out
+W	recolonización	noun	f	480000	recolonization
+W	emblanquecimiento	noun	m	480000	whitening, bleaching
+W	desmagnetización	noun	f	480000	demagnetization
+W	espulgo	noun	m	480000	delousing, picking off fleas
+W	patologización	noun	f	480000	pathologization
+W	execración	noun	f	480000	execration, abhorrence
+W	aerografía	noun	f	480000	airbrushing
+W	baneo	noun	m	480000	banning (online)
+W	banalización	noun	f	480000	trivialization
+W	reequipamiento	noun	m	480000	reequipping
+W	percolación	noun	f	480000	percolation
+W	guitarreo	noun	m	480000	strumming of a guitar
+W	descentramiento	noun	m	480000	decentering, being off-center
+W	desincentivo	noun	m	480000	disincentive
+W	robustecimiento	noun	m	480000	strengthening
+W	erogación	noun	f	480000	expenditure, outlay
+W	uniformización	noun	f	480000	standardization, making uniform

@@ -1,0 +1,317 @@
+acolitar			none	none
+ser			none	none
+hacer	hecho		medium	result
+decir	dicho		medium	result
+ver	vista	visión	medium	action
+ir	ida		high	action
+estar			none	none
+hablar	habla		high	action
+tener	tenencia		medium	action
+haber			none	none
+saber	saber	sabiduría	medium	result
+salir	salida		high	action
+volver	vuelta		high	action
+pasar	paso	pase	high	action
+venir	venida		medium	action
+dejar	dejación		low	action
+poder	poder		medium	action
+encontrar	encuentro	hallazgo	high	action
+tomar	toma		high	action
+llegar	llegada		high	action
+pensar	pensamiento		high	action
+trabajar	trabajo		high	action
+entrar	entrada		high	action
+dar	dación	dádiva	low	action
+vivir	vida		high	action
+morir	muerte		high	action
+comer	comida		high	result
+creer	creencia		high	result
+seguir	seguimiento		high	action
+esperar	espera	esperanza	high	action
+matar	matanza	muerte	high	action
+dormir	sueño	dormida	high	action
+ayudar	ayuda		high	action
+conseguir	consecución		medium	action
+llamar	llamada	llamado	high	action
+llevar			none	none
+poner	puesta		medium	action
+empezar	comienzo		high	action
+buscar	búsqueda	busca	high	action
+jugar	juego	jugada	high	action
+perder	pérdida		high	action
+usar	uso		high	action
+cambiar	cambio		high	action
+ganar	ganancia		high	result
+pagar	pago		high	action
+sentir	sentimiento		high	result
+comprar	compra		high	action
+placer	placer		high	result
+escuchar	escucha		high	action
+terminar	terminación		high	action
+mantener	mantenimiento		high	action
+conocer	conocimiento		high	result
+beber	bebida		high	result
+regresar	regreso		high	action
+entender	entendimiento		high	action
+mirar	mirada		high	action
+sacar	saque		medium	action
+oír	oído	audición	medium	action
+salvar	salvación	salvamento	high	action
+joder			none	none
+cenar	cena		high	result
+pedir	pedido	petición	high	action
+leer	lectura		high	action
+parar	parada		high	action
+escribir	escritura	escrito	high	action
+confiar	confianza		high	result
+tratar	trato	tratamiento	high	action
+parecer	parecer		medium	result
+bailar	baile		high	action
+aprender	aprendizaje		high	action
+abrir	apertura	abertura	high	action
+tocar	toque		high	action
+contar	conteo	cuento	medium	action
+quedar			none	none
+probar	prueba		high	action
+traer			none	none
+evitar	evitación		medium	action
+correr	carrera	corrida	high	action
+intentar	intento		high	action
+recordar	recuerdo		high	result
+escapar	escape	escapada	high	action
+pesar	peso	pesaje	high	action
+acabar	acabado	acabamiento	medium	result
+partir	partida		high	action
+subir	subida		high	action
+caer	caída		high	action
+preguntar	pregunta		high	result
+vender	venta		high	action
+luchar	lucha		high	action
+averiguar	averiguación		high	action
+volar	vuelo		high	action
+querer	querer	querencia	medium	action
+caminar	caminata		medium	action
+coger	cogida		low	result
+arreglar	arreglo		high	action
+obtener	obtención		high	action
+llorar	llanto	lloro	high	action
+bajar	bajada		high	action
+cantar	canto	canción	high	action
+pelear	pelea		high	action
+echar			none	none
+necesitar	necesidad		high	result
+cuidar	cuidado		high	action
+conducir	conducción		high	action
+aceptar	aceptación		high	action
+proteger	protección		high	action
+recibir	recepción	recibimiento	high	action
+robar	robo		high	action
+cerrar	cierre		high	action
+actuar	actuación		high	action
+romper	rotura	rompimiento	high	action
+comenzar	comienzo		high	action
+elegir	elección		high	action
+militar	militancia		high	action
+descansar	descanso		high	action
+enviar	envío		high	action
+deber	deber		high	action
+limpiar	limpieza	limpia	high	action
+crear	creación		high	action
+explicar	explicación		high	action
+resolver	resolución	solución	high	action
+continuar	continuación		high	action
+funcionar	funcionamiento		high	action
+manejar	manejo		high	action
+recuperar	recuperación		high	action
+disparar	disparo		high	action
+detener	detención		high	action
+descubrir	descubrimiento		high	action
+olvidar	olvido		high	action
+discutir	discusión		high	action
+recoger	recolección	recogida	medium	action
+sobrevivir	supervivencia	sobrevivencia	high	action
+compartir	compartición		low	action
+destruir	destrucción		high	action
+responder	respuesta		high	result
+construir	construcción		high	action
+cortar	corte		high	action
+imaginar	imaginación		high	action
+controlar	control		high	action
+mostrar	muestra		medium	result
+respirar	respiración		high	action
+tirar	tiro	tirada	medium	action
+huir	huida		high	action
+andar	andar	andadura	medium	action
+estudiar	estudio		high	action
+soportar	soporte		low	result
+viajar	viaje		high	action
+meter			none	none
+fumar	fumada		medium	action
+cumplir	cumplimiento		high	action
+decidir	decisión		high	action
+permitir	permiso	permisión	high	action
+mover	movimiento		high	action
+casar	casamiento	boda	high	action
+revisar	revisión		high	action
+suceder	suceso	sucesión	medium	action
+saltar	salto		high	action
+mentir	mentira		high	result
+servir	servicio		high	action
+permanecer	permanencia		high	action
+gritar	grito		high	action
+firmar	firma		high	action
+amar	amor		high	action
+presentar	presentación		high	action
+celebrar	celebración		high	action
+lograr	logro		high	action
+desaparecer	desaparición	desaparecimiento	high	action
+preparar	preparación		high	action
+demostrar	demostración		high	action
+visitar	visita		high	action
+abandonar	abandono		high	action
+crecer	crecimiento		high	action
+guardar	guarda	guardado	medium	action
+atrapar	captura	atrapada	medium	action
+cocinar	cocción	cocina	medium	action
+nadar	natación	nado	high	action
+admitir	admisión		high	action
+cruzar	cruce	cruzamiento	high	action
+enseñar	enseñanza		high	action
+atacar	ataque		high	action
+sufrir	sufrimiento		high	action
+renunciar	renuncia		high	action
+quitar	quita		low	action
+amanecer	amanecer		medium	action
+utilizar	utilización		high	action
+disfrutar	disfrute		high	action
+montar	montaje	monta	high	action
+golpear	golpe	golpeo	high	action
+adivinar	adivinación	adivinanza	high	action
+mejorar	mejora	mejoría	high	action
+ocurrir	ocurrencia		high	action
+investigar	investigación		high	action
+despertar	despertar		medium	action
+levantar	levantamiento		high	action
+importar	importación	importancia	medium	action
+comprobar	comprobación		high	action
+aparecer	aparición		high	action
+entregar	entrega		high	action
+aguantar	aguante		high	action
+fingir	fingimiento		high	action
+sonar	sonido		high	result
+reír	risa		high	action
+contestar	contestación	respuesta	high	action
+mencionar	mención		high	action
+nuclear			none	none
+comprender	comprensión		high	action
+arruinar	ruina		medium	result
+mandar	mando	mandato	medium	action
+almorzar	almuerzo		high	result
+devolver	devolución		high	action
+alcanzar	alcance		high	action
+ocultar	ocultación	ocultamiento	high	action
+explotar	explosión	explotación	high	action
+lanzar	lanzamiento		high	action
+cubrir	cobertura	cubierta	medium	result
+superar	superación		high	action
+hallar	hallazgo		high	action
+lidiar	lidia		high	action
+engañar	engaño		high	action
+cometer	comisión	cometido	low	action
+interrumpir	interrupción		high	action
+apostar	apuesta		high	action
+gustar	gusto		high	result
+votar	voto	votación	high	action
+ofrecer	oferta	ofrecimiento	high	action
+asegurar	aseguramiento	seguro	medium	action
+eliminar	eliminación		high	action
+causar	causa		high	result
+solar			none	none
+formar	formación		high	action
+realizar	realización		high	action
+cazar	caza		high	action
+convencer	convencimiento		high	action
+pescar	pesca		high	action
+molestar	molestia		high	result
+colgar			none	none
+convertir	conversión		high	action
+participar	participación		high	action
+identificar	identificación		high	action
+defender	defensa		high	action
+cargar	carga		high	action
+considerar	consideración		high	action
+esconder	escondite	escondrijo	medium	result
+practicar	práctica		high	action
+atender	atención		high	action
+besar	beso		high	action
+lavar	lavado	lavada	high	action
+llenar	llenado		medium	action
+reconocer	reconocimiento		high	action
+vomitar	vómito		high	action
+dirigir	dirección		high	action
+escoger	selección	elección	medium	action
+desayunar	desayuno		high	result
+marchar	marcha		high	action
+negociar	negociación	negocio	high	action
+asesinar	asesinato		high	action
+gastar	gasto		high	action
+informar	información	informe	high	action
+apagar	apagado	apagón	low	action
+asumir	asunción		medium	action
+liberar	liberación		high	action
+pintar	pintura	pintada	high	action
+enfrentar	enfrentamiento		high	action
+juzgar	juicio	juzgamiento	high	action
+quemar	quema	quemadura	high	action
+pasear	paseo		high	action
+contratar	contratación	contrato	high	action
+escolar			none	none
+vencer	vencimiento	victoria	medium	action
+rezar	rezo	oración	high	action
+encender	encendido		high	action
+contactar	contacto		high	action
+aclarar	aclaración		high	action
+confirmar	confirmación		high	action
+reunir	reunión		high	action
+grabar	grabación	grabado	high	action
+organizar	organización		high	action
+alimentar	alimentación	alimento	high	action
+temer	temor		high	action
+establecer	establecimiento		high	action
+confesar	confesión		high	action
+repetir	repetición		high	action
+agarrar	agarre		high	action
+cobrar	cobro	cobranza	high	action
+cancelar	cancelación		high	action
+oler	olor	olfato	high	result
+durar	duración		high	action
+saludar	saludo		high	action
+invitar	invitación		high	action
+vigilar	vigilancia		high	action
+curar	curación	cura	high	action
+avisar	aviso		high	action
+aterrizar	aterrizaje		high	action
+rastrear	rastreo		high	action
+resistir	resistencia		high	action
+competir	competencia	competición	high	action
+determinar	determinación		high	action
+culpar	culpa		medium	result
+observar	observación		high	action
+nacer	nacimiento		high	action
+girar	giro	gira	high	action
+ofender	ofensa		high	action
+soñar	sueño		high	result
+avanzar	avance		high	action
+localizar	localización		high	action
+asistir	asistencia		high	action
+añadir	añadido	añadidura	high	result
+perdonar	perdón		high	action
+acceder	acceso		high	action
+sentar			none	none
+sonreír	sonrisa		high	action
+solucionar	solución		high	result
+atravesar	travesía		medium	action
+entrenar	entrenamiento		high	action
+despedir	despedida	despido	high	action
+reducir	reducción		high	action
+reparar	reparación		high	action

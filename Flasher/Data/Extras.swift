@@ -28,6 +28,8 @@ final class Extras {
     private(set) var antonyms: [String: [String]] = [:]
     private(set) var derived: [String: [String]] = [:]
     private(set) var related: [String: [String]] = [:]
+    /// A verb's noun or nouns (cobrar → cobro, cobranza), best first; absent for a verb with no noun of its own.
+    private(set) var verbNouns: [String: [String]] = [:]
     private(set) var etymology: [String: String] = [:]
 
     private init() {
@@ -51,6 +53,7 @@ final class Extras {
             case "N": antonyms[word] = list(cols[2])
             case "V": derived[word] = list(cols[2])
             case "R": related[word] = list(cols[2])
+            case "U": verbNouns[word] = list(cols[2])
             case "T": etymology[word] = String(cols[2])
             default: break
             }

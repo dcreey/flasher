@@ -1,0 +1,317 @@
+rogar	ruego		high	action
+orar	oración		high	action
+revolver	revoltijo	revoltura	medium	result
+abusar	abuso		high	action
+imprimir	impresión		high	action
+suspender	suspensión		high	action
+copiar	copia		high	result
+frenar	freno	frenado	high	action
+financiar	financiamiento	financiación	high	action
+recaudar	recaudación		high	action
+muscular	musculación		medium	action
+librar	liberación		low	action
+contribuir	contribución		high	action
+captar	captación		medium	action
+diseñar	diseño		high	action
+vaciar	vaciado	vaciamiento	medium	action
+extender	extensión		high	action
+estirar	estiramiento		high	action
+madurar	maduración	madurez	high	action
+criticar	crítica		high	action
+proporcionar	proporción		low	action
+merecer	merecimiento	mérito	medium	action
+aparcar	aparcamiento		medium	action
+cabalgar	cabalgata	cabalgadura	medium	action
+remover	remoción		medium	action
+ahogar	ahogo	ahogamiento	high	action
+picar	picadura	picazón	medium	result
+derramar	derrame	derramamiento	high	action
+imitar	imitación		high	action
+finalizar	finalización	final	high	action
+acercar	acercamiento		high	action
+definir	definición		high	action
+dedicar	dedicación	dedicatoria	high	action
+advertir	advertencia		high	action
+prender	encendido		low	action
+posponer	posposición		medium	action
+fracasar	fracaso		high	action
+comunicar	comunicación		high	action
+consumir	consumo		high	action
+condenar	condena	condenación	high	action
+irrumpir	irrupción		high	action
+modificar	modificación		high	action
+apartar	apartamiento		low	action
+penetrar	penetración		high	action
+presenciar			none	none
+confundir	confusión		high	action
+soplar	soplo	soplido	high	action
+sacudir	sacudida	sacudimiento	high	action
+desactivar	desactivación		high	action
+entretener	entretenimiento		high	action
+liderar	liderazgo		high	action
+enfermar	enfermedad		medium	result
+traducir	traducción		high	action
+indicar	indicación		high	action
+festejar	festejo		high	action
+hervir	hervor	ebullición	high	action
+admirar	admiración		high	action
+asaltar	asalto		high	action
+elevar	elevación		high	action
+trasladar	traslado		high	action
+involucrar	involucramiento		medium	action
+educar	educación		high	action
+desviar	desvío	desviación	high	action
+sustituir	sustitución		high	action
+comprometer	compromiso		high	action
+batir	batido		medium	result
+programar	programación		high	action
+masticar	masticación		high	action
+inspeccionar	inspección		high	action
+arrepentir	arrepentimiento		high	action
+latir	latido		high	action
+descender	descenso		high	action
+tapar	tapa	tapadura	low	result
+aspirar	aspiración		high	action
+apelar	apelación		high	action
+coquetear	coqueteo		high	action
+sellar	sello		high	result
+renovar	renovación		high	action
+imponer	imposición		high	action
+lamer	lamida		medium	action
+quebrar	quiebra	quebranto	medium	action
+trepar	trepada		medium	action
+torturar	tortura		high	action
+fastidiar	fastidio		high	action
+recrear	recreación	recreo	high	action
+barrer	barrido		medium	action
+concluir	conclusión		high	action
+contemplar	contemplación		high	action
+disculpar	disculpa		high	action
+sobornar	soborno		high	action
+surgir	surgimiento		high	action
+chequear	chequeo		high	action
+congelar	congelación	congelamiento	high	action
+citar	cita	citación	high	action
+retomar	retoma		low	action
+resucitar	resurrección	resucitación	medium	action
+desconectar	desconexión		high	action
+exagerar	exageración		high	action
+incrustar	incrustación		high	action
+proveer	provisión		high	action
+prescindir			none	none
+supervisar	supervisión		high	action
+fotografiar	fotografía	foto	high	result
+adorar	adoración		high	action
+promover	promoción		high	action
+aislar	aislamiento		high	action
+componer	composición		high	action
+distraer	distracción		high	action
+vagar	vagabundeo	vagancia	medium	action
+exigir	exigencia		high	action
+reclutar	reclutamiento		high	action
+expandir	expansión		high	action
+excavar	excavación		high	action
+envenenar	envenenamiento		high	action
+clavar	clavada		low	action
+malgastar	derroche	despilfarro	medium	action
+decepcionar	decepción		high	result
+decorar	decoración		high	action
+simular	simulación		high	action
+flotar	flotación		high	action
+disponer	disposición		high	action
+reconsiderar	reconsideración		high	action
+agitar	agitación		high	action
+enfriar	enfriamiento		high	action
+revertir	reversión		medium	action
+administrar	administración		high	action
+afirmar	afirmación		high	action
+saborear			none	none
+sujetar	sujeción		medium	action
+recomendar	recomendación		high	action
+reforzar	refuerzo	reforzamiento	high	action
+sabotear	sabotaje		high	action
+posar	pose		medium	result
+disminuir	disminución		high	action
+encubrir	encubrimiento		high	action
+envolver	envoltura	envoltorio	medium	result
+opinar	opinión		high	result
+remar	remo		low	action
+freír	fritura		low	result
+absorber	absorción		high	action
+aportar	aporte	aportación	high	action
+adelantar	adelanto		high	action
+alardear	alarde		high	action
+mojar	mojadura		medium	action
+intimidar	intimidación		high	action
+combinar	combinación		high	action
+concebir	concepción		high	action
+deletrear	deletreo		high	action
+concentrar	concentración		high	action
+esquivar			none	none
+incendiar	incendio		high	result
+perforar	perforación		high	action
+ubicar	ubicación		high	action
+zarpar	zarpe		medium	action
+iluminar	iluminación		high	action
+influir	influencia	influjo	high	action
+incrementar	incremento		high	action
+persuadir	persuasión		high	action
+deducir	deducción		high	action
+secar	secado		medium	action
+bombardear	bombardeo		high	action
+apuñalar	apuñalamiento		high	action
+liquidar	liquidación		high	action
+coincidir	coincidencia		high	action
+exterminar	exterminio	exterminación	high	action
+emplear	empleo		high	action
+aparentar	apariencia		medium	result
+surfear	surf		medium	action
+divorciar	divorcio		high	action
+rehacer	rehecho		low	action
+bucear	buceo		high	action
+prohibir	prohibición		high	action
+recitar	recitación		medium	action
+detonar	detonación		high	action
+maldecir	maldición		high	action
+telefonear	telefonazo	llamada	medium	action
+florecer	florecimiento	floración	high	action
+heredar	herencia		high	result
+recolectar	recolección		high	action
+facilitar	facilitación		medium	action
+interceptar	intercepción	interceptación	high	action
+difundir	difusión		high	action
+fregar	fregado	fregadura	medium	action
+falsificar	falsificación		high	action
+relajar	relajación	relajo	high	action
+relucir	reluciente		none	none
+percibir	percepción		high	action
+conceder	concesión		high	action
+meditar	meditación		high	action
+derrocar	derrocamiento		high	action
+distribuir	distribución		high	action
+recortar	recorte		high	action
+suplicar	súplica		high	action
+digerir	digestión		high	action
+interesar	interés		high	result
+saldar	saldo		medium	result
+acosar	acoso		high	action
+lloriquear	lloriqueo		high	action
+sembrar	siembra		high	action
+desenterrar	desenterramiento		medium	action
+reproducir	reproducción		high	action
+demorar	demora		high	action
+predicar	predicación	prédica	high	action
+igualar	igualación	igualdad	medium	action
+delatar	delación		high	action
+hornear	horneado		medium	action
+batear	bateo		high	action
+engordar	engorde		medium	action
+dimitir	dimisión		high	action
+ensuciar			none	none
+pulsar	pulsación		high	action
+aplaudir	aplauso		high	action
+inspirar	inspiración		high	action
+ladrar	ladrido		high	action
+fluir	flujo		high	action
+gozar	gozo	goce	high	action
+progresar	progreso		high	action
+felicitar	felicitación		high	action
+debatir	debate		high	action
+diferenciar	diferenciación	diferencia	high	action
+tejer	tejido		high	result
+boxear	boxeo		high	action
+estrangular	estrangulamiento	estrangulación	high	action
+quejar	queja		high	action
+husmear	husmeo		low	action
+arrasar	arrasamiento		low	action
+evadir	evasión		high	action
+enamorar	enamoramiento		high	action
+fortalecer	fortalecimiento		high	action
+escobar			none	none
+reabrir	reapertura		high	action
+pelar	pelada		low	action
+tropezar	tropiezo	tropezón	high	action
+recargar	recarga		high	action
+embarcar	embarque	embarcación	high	action
+limitar	límite	limitación	high	action
+patrullar	patrulla	patrullaje	high	action
+silbar	silbido		high	action
+recobrar	recobro		medium	action
+trazar	trazo	trazado	high	action
+almacenar	almacenamiento	almacenaje	high	action
+convocar	convocatoria		high	action
+planchar	planchado		high	action
+restablecer	restablecimiento		high	action
+destacar	destaque		medium	action
+acariciar	caricia		high	action
+portar	porte		medium	action
+perjudicar	perjuicio		high	result
+seleccionar	selección		high	action
+bastar			none	none
+atracar	atraco		high	action
+actualizar	actualización		high	action
+sumar	suma		high	action
+asimilar	asimilación		high	action
+especular	especulación		high	action
+voltear	volteo		medium	action
+pilotar	pilotaje		high	action
+eludir	elusión		low	action
+planificar	planificación		high	action
+estrechar	estrechamiento		medium	action
+renacer	renacimiento		high	action
+memorizar	memorización		high	action
+evolucionar	evolución		high	action
+alertar	alerta		high	action
+estafar	estafa		high	action
+desatar	desatadura		low	action
+contraer	contracción		high	action
+desarmar	desarme		high	action
+esparcir	esparcimiento		medium	action
+pulir	pulido		medium	action
+estimular	estímulo	estimulación	high	action
+bañar	baño		high	action
+editar	edición		high	action
+disimular	disimulo		high	action
+enfocar	enfoque		high	action
+argumentar	argumentación	argumento	high	action
+desobedecer	desobediencia		high	action
+desembarcar	desembarco	desembarque	high	action
+prosperar	prosperidad		high	action
+tender	tendencia		medium	action
+convivir	convivencia		high	action
+interactuar	interacción		high	action
+acomodar	acomodo	acomodación	medium	action
+valorar	valoración		high	action
+elaborar	elaboración		high	action
+emprender	emprendimiento		medium	action
+suprimir	supresión		high	action
+desmayar	desmayo		high	action
+cosechar	cosecha		high	action
+avergonzar	vergüenza		high	result
+chantajear	chantaje		high	action
+frotar	frote	frotación	high	action
+suicidar	suicidio		high	action
+invocar	invocación		high	action
+duplicar	duplicación	duplicado	high	action
+parir	parto		high	action
+saquear	saqueo		high	action
+consentir	consentimiento		high	action
+coordinar	coordinación		high	action
+resumir	resumen		high	result
+caber	cabida		medium	action
+rodear	rodeo		medium	action
+reiniciar	reinicio		high	action
+acertar	acierto		high	action
+suavizar	suavizante		low	result
+neutralizar	neutralización		high	action
+complicar	complicación		high	action
+alegrar	alegría		high	result
+regar	riego		high	action
+someter	sometimiento		high	action
+bendecir	bendición		high	action
+desistir	desistimiento		high	action
+erradicar	erradicación		high	action
+desempacar	desempaque		medium	action
+liar	lío		medium	result
+manchar	mancha		high	result
+toser	tos		high	result

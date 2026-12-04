@@ -78,18 +78,22 @@ final class SearchRankingTests: XCTestCase {
     }
 
     func testVerbPagesNameTheirNoun() {
-        func nouns(_ verb: String) -> [String] { VerbNouns.nouns(for: Lexicon.shared.wordsByID[verb]!).map(\.word.spanish) }
+        func nouns(_ verb: String) -> [String] { VerbNouns.nouns(for: Lexicon.shared.wordsByID[verb]!).map(\.spanish) }
+        XCTAssertEqual(nouns("cobrar").first, "cobro")
         XCTAssertEqual(nouns("beber").first, "bebida")
         XCTAssertEqual(nouns("trabajar").first, "trabajo")
         XCTAssertEqual(nouns("amar").first, "amor")
         XCTAssertEqual(nouns("ayudar").first, "ayuda")
         XCTAssertEqual(nouns("apuñalar").first, "apuñalamiento")
         XCTAssertEqual(nouns("viajar").first, "viaje")
-        // The action, not the person doing it, unless nothing names the action; a verb form is never its own noun
-        XCTAssertFalse(nouns("beber").contains("bebedor"))
-        XCTAssertEqual(nouns("abrir"), ["abridor"])
-        XCTAssertEqual(nouns("correr").first, "corrida")
-        XCTAssertFalse(nouns("llegar").contains("llegue"))
+        XCTAssertEqual(nouns("correr").first, "carrera")
+        // No noun of its own, or not a verb: nothing
+        XCTAssertTrue(nouns("ser").isEmpty)
         XCTAssertTrue(VerbNouns.nouns(for: Lexicon.shared.wordsByID["casa"]!).isEmpty)
+        // Most verbs get a noun with a page to open
+        let verbs = Lexicon.shared.allWords.filter { $0.partOfSpeech == .infinitive && !$0.spanish.contains(" ") }
+        let withNoun = verbs.filter { !VerbNouns.nouns(for: $0).isEmpty }.count
+        print("VERBS_WITH_NOUN \(withNoun) of \(verbs.count)")
+        XCTAssertGreaterThan(Double(withNoun) / Double(verbs.count), 0.7)
     }
 }
