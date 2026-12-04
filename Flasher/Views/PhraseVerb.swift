@@ -88,6 +88,111 @@ enum VerbForms {
     static var gerunds: [String: String] { built.gerunds }
 }
 
+/// The noun that names a verb's action: beber → la bebida, trabajar → el trabajo, apuñalar → el apuñalamiento.
+/// Three sources, strongest first: a short list of pairs that don't follow a pattern (amar → amor), the nouns whose origin
+/// says they come from the verb ("From correr + -ida"), and the usual endings (trabajo, ayuda, viaje, pago) kept only when
+/// the noun's meaning shares a word with the verb's.
+enum VerbNouns {
+    struct Noun: Hashable { let word: Word; let isDoer: Bool }
+
+    /// Pairs the endings don't produce, or where the pattern picks the wrong noun.
+    private static let irregular: [String: [String]] = [
+        "amar": ["amor"], "ver": ["vista", "visión"], "hablar": ["habla"], "vivir": ["vida"], "morir": ["muerte"], "decir": ["dicho"],
+        "ir": ["ida"], "venir": ["venida"], "volver": ["vuelta"], "dormir": ["sueño"], "soñar": ["sueño"], "empezar": ["comienzo"],
+        "comenzar": ["comienzo"], "correr": ["carrera"], "gustar": ["gusto"], "preguntar": ["pregunta"], "responder": ["respuesta"],
+        "contestar": ["contestación", "respuesta"], "escribir": ["escritura", "escrito"], "leer": ["lectura"], "cantar": ["canto", "canción"],
+        "jugar": ["juego"], "contar": ["cuento", "cuenta"], "volar": ["vuelo"], "perder": ["pérdida"], "mirar": ["mirada"],
+        "llorar": ["llanto"], "reír": ["risa"], "reírse": ["risa"], "luchar": ["lucha"], "vender": ["venta"], "necesitar": ["necesidad"],
+        "sentir": ["sentimiento", "sentido"], "pensar": ["pensamiento"], "creer": ["creencia"], "conocer": ["conocimiento"],
+        "saber": ["saber", "sabiduría"], "poder": ["poder"], "querer": ["cariño", "querer"], "deber": ["deber"], "ser": ["ser"],
+        "tener": ["tenencia"], "hacer": ["hecho", "hechura"], "dar": ["dádiva"], "oír": ["oído", "oyente"], "escuchar": ["escucha"],
+        "caminar": ["caminata", "camino"], "andar": ["andar", "andada"], "pedir": ["pedido", "petición"], "elegir": ["elección"],
+        "construir": ["construcción"], "destruir": ["destrucción"], "producir": ["producción"], "conducir": ["conducción"],
+        "bailar": ["baile"], "cocinar": ["cocina"], "lavar": ["lavado"], "pintar": ["pintura"], "nadar": ["natación"],
+        "cazar": ["caza"], "pescar": ["pesca"], "cenar": ["cena"], "almorzar": ["almuerzo"], "desayunar": ["desayuno"],
+        "tocar": ["toque"], "abrazar": ["abrazo"], "besar": ["beso", "besada"], "saludar": ["saludo"], "ayudar": ["ayuda"],
+        "trabajar": ["trabajo"], "viajar": ["viaje"], "pagar": ["pago"], "cambiar": ["cambio"], "usar": ["uso"], "comprar": ["compra"],
+        "llamar": ["llamada", "llamado"], "esperar": ["espera", "esperanza"], "ganar": ["ganancia"], "salir": ["salida"], "llegar": ["llegada"],
+    ]
+    /// A word with a noun meaning, even when its first meaning is another part of speech (trabajo, cambio, dicho).
+    private static func isNoun(_ word: Word) -> Bool {
+        Lexicon.shared.meanings(for: word.spanish).contains { $0.partOfSpeech == .noun }
+    }
+
+    private static let doerEndings = ["dor", "dora", "ante", "iente", "ero", "era", "ador", "edor"]
+    private static let stopWords: Set<String> = ["something", "someone", "person", "thing", "action", "used", "make", "made", "that", "with", "from",
+                                                 "which", "have", "being", "type", "kind", "part", "state", "someone's", "a", "the", "and", "for", "one", "not"]
+
+    /// The first four letters of each meaningful word of a verb's or noun's meanings, to see if they talk about the same thing.
+    private static func stems(of word: Word, dropping: Set<String> = []) -> Set<String> {
+        var texts = [word.english]
+        for meaning in Lexicon.shared.meanings(for: word.spanish) { for sense in meaning.senses.prefix(4) { texts.append(Lexicon.stripParentheses(sense.text)) } }
+        var found = Set<String>()
+        for text in texts {
+            for token in text.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init) where token.count >= 3 && !stopWords.contains(token) && token != "to" {
+                found.insert(String(token.prefix(4)))
+            }
+        }
+        return found.subtracting(dropping)
+    }
+
+    /// Verb → nouns whose origin names it ("From correr + -ida", "past participle of beber"), most common first.
+    /// A compound ("From comer + coco") and a form of the verb itself (llegue) are left out.
+    private static let fromOrigin: [String: [Word]] = {
+        var map: [String: [Word]] = [:]
+        let infinitives = Set(Lexicon.shared.allWords.filter { $0.partOfSpeech == .infinitive && !$0.spanish.contains(" ") }.map(\.spanish))
+        let before: Set<String> = ["from", "of", "verb", "deverbal", "formation"]
+        for (headword, origin) in Extras.shared.etymology {
+            guard let noun = Lexicon.shared.wordsByID[headword], isNoun(noun), !headword.contains(" ") else { continue }
+            let lower = origin.lowercased()
+            let tokens = lower.split(whereSeparator: { !$0.isLetter }).map(String.init)
+            for (i, token) in tokens.enumerated() where i > 0 && before.contains(tokens[i - 1]) && infinitives.contains(token) && token != headword {
+                // "verb + -suffix" is a derivation; "verb + word" is a compound
+                if let range = lower.range(of: token + " + "), !lower[range.upperBound...].hasPrefix("-") { continue }
+                if VerbForms.index[headword]?.contains(where: { $0.infinitive == token }) == true { continue }
+                map[token, default: []].append(noun)
+            }
+        }
+        return map.mapValues { $0.sorted { $0.order < $1.order } }
+    }()
+
+    /// Builds the table ahead of the first word page.
+    static func warmUp() { _ = fromOrigin.count }
+
+    /// Up to `limit` nouns for a verb: the ones naming the action, or the person doing it when there are none.
+    static func nouns(for verb: Word, limit: Int = 3) -> [Noun] {
+        guard verb.partOfSpeech == .infinitive, !verb.spanish.contains(" ") else { return [] }
+        let base = verb.spanish.hasSuffix("se") && verb.spanish.count > 4 ? String(verb.spanish.dropLast(2)) : verb.spanish
+        var candidates: [Word] = []
+        func add(_ word: Word?) {
+            guard let word, isNoun(word), word.spanish != verb.spanish, !candidates.contains(word) else { return }
+            candidates.append(word)
+        }
+        for name in irregular[base] ?? [] { add(Lexicon.shared.wordsByID[name]) }
+        // From the other sources: a masculine participle (hablado) is an adjective, and a rare word that is also a form of the verb (gane) is the form
+        func plausible(_ word: Word) -> Bool {
+            if word.spanish.hasSuffix("ado") || word.spanish.hasSuffix("ido") { return false }
+            return word.order < 3000 || VerbForms.index[word.spanish]?.contains(where: { $0.infinitive == base }) != true
+        }
+        for noun in fromOrigin[base] ?? [] where plausible(noun) { add(noun) }
+        // The usual endings, when the noun is about the same thing as the verb
+        let ending = base.suffix(2)
+        if ["ar", "er", "ir"].contains(ending), base.count > 3 {
+            let stem = String(base.dropLast(2))
+            let endings = ending == "ar" ? ["o", "a", "e", "ación"] : ["imiento", "ida", "ión", "o", "a"]
+            let verbStems = stems(of: verb)
+            for suffix in endings {
+                guard let noun = Lexicon.shared.wordsByID[stem + suffix], isNoun(noun), plausible(noun), !stems(of: noun).isDisjoint(with: verbStems) else { continue }
+                add(noun)
+            }
+        }
+        let nouns = candidates.map { word in Noun(word: word, isDoer: doerEndings.contains { word.spanish.hasSuffix($0) }) }
+        // The one doing it (bebedor, corredor) only when nothing names the action itself
+        let action = nouns.filter { !$0.isDoer }
+        return Array((action.isEmpty ? nouns : action).prefix(limit))
+    }
+}
+
 /// Syllables and stress, so pronouns can be attached with the accent in the right place: ver + nos = vernos, di + me + lo = dímelo.
 enum SpanishStress {
     private static let vowels = Set("aeiouáéíóúü")

@@ -149,6 +149,7 @@ struct WordDetailView: View {
                 if let shownDiminutive { diminutiveCard(shownDiminutive) }
                 if let note = pairNote { pairCard(note) }
                 if !nounFormRows.isEmpty { nounFormsSection }
+                if !verbNouns.isEmpty { verbNounSection }
                 if let conjugation { conjugationSection(conjugation) }
                 if let phraseVerb { phraseSection(phraseVerb) }
                 if !moodTriggers.isEmpty { MoodTriggerCard(triggers: moodTriggers) }
@@ -432,6 +433,25 @@ struct WordDetailView: View {
         case "f": "\(meaning.partOfSpeech.rawValue) · feminine"
         case "mf": "\(meaning.partOfSpeech.rawValue) · masculine or feminine"
         default: meaning.partOfSpeech.rawValue
+        }
+    }
+
+    /// The nouns that go with a verb page's verb: beber → la bebida.
+    private var verbNouns: [VerbNouns.Noun] { VerbNouns.nouns(for: word) }
+
+    private var verbNounSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            sectionTitle("Noun (sustantivo)")
+            VStack(spacing: 0) {
+                ForEach(verbNouns, id: \.word.id) { noun in
+                    NavigationLink(value: SearchHit(word: noun.word, diminutive: nil)) {
+                        relatedRow(RelatedItem(text: noun.word.spanish, english: noun.word.english, linked: noun.word,
+                                               tag: "noun", color: .blue), showsChevron: true)
+                    }
+                    .buttonStyle(.plain)
+                    if noun.word.id != verbNouns.last?.word.id { Divider() }
+                }
+            }
         }
     }
 

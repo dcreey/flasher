@@ -76,4 +76,20 @@ final class SearchRankingTests: XCTestCase {
         XCTAssertEqual(DictionaryIndex.search("suede", scope: .english).prefix(3).map(\.word.spanish).contains("gamuza"), true)
         XCTAssertTrue(Lexicon.shared.meanings(for: "gamuza").first?.senses.first?.fromMexico == true)
     }
+
+    func testVerbPagesNameTheirNoun() {
+        func nouns(_ verb: String) -> [String] { VerbNouns.nouns(for: Lexicon.shared.wordsByID[verb]!).map(\.word.spanish) }
+        XCTAssertEqual(nouns("beber").first, "bebida")
+        XCTAssertEqual(nouns("trabajar").first, "trabajo")
+        XCTAssertEqual(nouns("amar").first, "amor")
+        XCTAssertEqual(nouns("ayudar").first, "ayuda")
+        XCTAssertEqual(nouns("apuñalar").first, "apuñalamiento")
+        XCTAssertEqual(nouns("viajar").first, "viaje")
+        // The action, not the person doing it, unless nothing names the action; a verb form is never its own noun
+        XCTAssertFalse(nouns("beber").contains("bebedor"))
+        XCTAssertEqual(nouns("abrir"), ["abridor"])
+        XCTAssertEqual(nouns("correr").first, "corrida")
+        XCTAssertFalse(nouns("llegar").contains("llegue"))
+        XCTAssertTrue(VerbNouns.nouns(for: Lexicon.shared.wordsByID["casa"]!).isEmpty)
+    }
 }
