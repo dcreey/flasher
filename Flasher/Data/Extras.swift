@@ -36,28 +36,49 @@ final class Extras {
         guard let url = Bundle.main.url(forResource: "extras", withExtension: "tsv"),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return }
         func list(_ s: Substring) -> [String] { s.components(separatedBy: "¦") }
-        for line in text.split(separator: "\n") {
+        // Each line is read on its own, spread over the cores, then the rows are filed in order
+        let rows: [ExtrasRow?] = parallelMap(text.split(separator: "\n")) { line in
             let cols = line.split(separator: "\t", omittingEmptySubsequences: false)
-            guard cols.count >= 3 else { continue }
+            guard cols.count >= 3 else { return nil }
             let word = String(cols[1])
             switch cols[0] {
             case "X" where cols.count >= 5:
-                examples[word, default: []].append(Example(pos: String(cols[2]), spanish: String(cols[3]), english: String(cols[4])))
+                return .example(word, Example(pos: String(cols[2]), spanish: String(cols[3]), english: String(cols[4])))
             case "F":
-                let c = line.split(separator: "\t", omittingEmptySubsequences: false).map { list($0).filter { !$0.isEmpty } }
-                guard c.count >= 7 else { continue }
-                nounForms[word] = NounForms(plural: c[2], feminine: c[3], femininePlural: c[4], masculine: c[5], masculinePlural: c[6])
+                let c = cols.map { list($0).filter { !$0.isEmpty } }
+                guard c.count >= 7 else { return nil }
+                return .nounForms(word, NounForms(plural: c[2], feminine: c[3], femininePlural: c[4], masculine: c[5], masculinePlural: c[6]))
             case "A":
-                adjectiveCategories[word] = cols[2].components(separatedBy: "¦").map { Set($0.split(separator: ",").map(String.init)) }
-            case "Y": synonyms[word] = list(cols[2])
-            case "N": antonyms[word] = list(cols[2])
-            case "V": derived[word] = list(cols[2])
-            case "R": related[word] = list(cols[2])
-            case "U": verbNouns[word] = list(cols[2])
-            case "T": etymology[word] = String(cols[2])
-            default: break
+                return .adjective(word, cols[2].components(separatedBy: "¦").map { Set($0.split(separator: ",").map(String.init)) })
+            case "Y": return .synonyms(word, list(cols[2]))
+            case "N": return .antonyms(word, list(cols[2]))
+            case "V": return .derived(word, list(cols[2]))
+            case "R": return .related(word, list(cols[2]))
+            case "U": return .verbNouns(word, list(cols[2]))
+            case "T": return .etymology(word, String(cols[2]))
+            default: return nil
             }
         }
+        for case let row? in rows {
+            switch row {
+            case let .example(word, example): examples[word, default: []].append(example)
+            case let .nounForms(word, forms): nounForms[word] = forms
+            case let .adjective(word, categories): adjectiveCategories[word] = categories
+            case let .synonyms(word, list): synonyms[word] = list
+            case let .antonyms(word, list): antonyms[word] = list
+            case let .derived(word, list): derived[word] = list
+            case let .related(word, list): related[word] = list
+            case let .verbNouns(word, list): verbNouns[word] = list
+            case let .etymology(word, text): etymology[word] = text
+            }
+        }
+    }
+
+    /// One line of extras.tsv, read.
+    private enum ExtrasRow {
+        case example(String, Example), nounForms(String, NounForms), adjective(String, [Set<String>])
+        case synonyms(String, [String]), antonyms(String, [String]), derived(String, [String]), related(String, [String])
+        case verbNouns(String, [String]), etymology(String, String)
     }
 
     private static func wiktionaryPOS(_ pos: PartOfSpeech) -> Set<String> {

@@ -109,7 +109,6 @@ enum DictionaryIndex {
         let termList: [String]
         let englishText: [UInt8]
         let fuzzy: [[UInt8]]              // Spanish headword first, then English terms
-        let diminutive: Diminutive?
     }
 
     /// Many byte strings in one buffer, each followed by a 0 byte, searched with memmem instead of String scans.
@@ -183,7 +182,8 @@ enum DictionaryIndex {
     /// Built once per country, because the word list and each word's leading meaning depend on it.
     /// The woman version of a noun is folded into the pair ("dueña" shows as "el dueño / la dueña"), unless it has meanings of its own.
     private static let indexCache = PerCountry<Index> { country in
-        let entries: [Entry] = Lexicon.shared.allWords.filter { !PersonNouns.isMergedFeminine($0) }.map { word in
+        // Each entry is worked out on its own, spread over the cores, in word order
+        let entries: [Entry] = parallelMap(Lexicon.shared.allWords.filter { !PersonNouns.isMergedFeminine($0) }) { word in
             let meanings = Lexicon.shared.meanings(for: word.spanish)
             var terms: [String: Int] = [:]
             // In Mexico a word Spain uses instead of Mexico's (zumo, pajita) comes after the Mexican one (jugo, popote)
@@ -206,7 +206,7 @@ enum DictionaryIndex {
             let termList = terms.sorted { ($0.value, $0.key) < ($1.value, $1.key) }.map(\.key)
             let fuzzyTerms = [Array(spanish.utf8)] + termList.prefix(12).map { Array($0.utf8) }
             return Entry(word: word, spanish: spanish, terms: terms, termList: termList, englishText: Array(text.joined(separator: " ¦ ").searchKey.utf8),
-                         fuzzy: fuzzyTerms, diminutive: DiminutiveResolver.resolve(word.spanish))
+                         fuzzy: fuzzyTerms)
         }
         var english: [String: [(entry: Int, position: Int)]] = [:]
         var englishWords: [String: [(entry: Int, position: Int)]] = [:]
@@ -425,7 +425,7 @@ enum DictionaryIndex {
         var scores: [String: Double] = [:]
         for (i, match) in matched {
             let entry = entries[i]
-            ranked.append((match.band, match.language, SearchHit(word: entry.word, diminutive: entry.diminutive, matchedEnglish: match.language == 1)))
+            ranked.append((match.band, match.language, SearchHit(word: entry.word, diminutive: DiminutiveResolver.resolve(entry.word.spanish), matchedEnglish: match.language == 1)))
             scores[entry.word.id] = weight(position: match.position, order: entry.word.order)
         }
         // "it reminds me of" / "it seems like": drop the subject and the trailing particles, and find the verb

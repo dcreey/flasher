@@ -9,8 +9,11 @@ enum VerbForms {
         var gerunds: [String: String] = [:]
         var participles: Set<String> = []
         var owners: [String: String] = [:]
-        for word in Lexicon.shared.allWords where word.partOfSpeech == .infinitive {
-            guard let conjugation = Conjugator.conjugate(word.spanish) else { continue }
+        // The verbs are conjugated spread over the cores; the tables are then filled in dictionary order
+        let verbs = Lexicon.shared.allWords.filter { $0.partOfSpeech == .infinitive }
+        let conjugations = parallelMap(verbs, minimumChunk: 200) { Conjugator.conjugate($0.spanish) }
+        for (word, conjugation) in zip(verbs, conjugations) {
+            guard let conjugation else { continue }
             participles.insert(conjugation.participle.lowercased())
             participles.insert(conjugation.gerund.lowercased())
             // The plain verb owns the participle, not its reflexive twin or a phrase built on it
@@ -759,10 +762,12 @@ enum WordLinks {
 
     static func linked(_ text: String) -> AttributedString { linked(AttributedString(text)) }
 
+    private static let wordPattern = try! NSRegularExpression(pattern: "\\p{L}+")
+
     static func linked(_ attributed: AttributedString) -> AttributedString {
         var result = attributed
         let plain = String(attributed.characters)
-        guard let regex = try? NSRegularExpression(pattern: "\\p{L}+") else { return result }
+        let regex = wordPattern
         var previous: String?
         for match in regex.matches(in: plain, range: NSRange(plain.startIndex..., in: plain)) {
             guard let range = Range(match.range, in: plain) else { continue }

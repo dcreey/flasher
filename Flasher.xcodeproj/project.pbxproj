@@ -47,6 +47,7 @@
 		28BEFEC6891D0CBAEB89D1B0 /* PlacementViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FEB29B44C38CB09DD23C2F6 /* PlacementViewModel.swift */; };
 		3AD26BBAC958652C16178BD9 /* RecentWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968D5754378B53E36C74817D /* RecentWords.swift */; };
 		1A301CC683839C318A0C2A86 /* extras.tsv in Resources */ = {isa = PBXBuildFile; fileRef = B3C38A555A559A897F6EE015 /* extras.tsv */; };
+		AA11000000000000000000B1 /* sentences.tsv in Resources */ = {isa = PBXBuildFile; fileRef = AA11000000000000000000B2 /* sentences.tsv */; };
 		C9218132A905EB7C13C38FB1 /* TenseExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EE843D21B1F70748A414EF5 /* TenseExamples.swift */; };
 		A1B2C3D4E5F60718293A4B06 /* SubjunctiveRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B05 /* SubjunctiveRules.swift */; };
 		A1B2C3D4E5F60718293A4B04 /* TenseAlternatives.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B03 /* TenseAlternatives.swift */; };
@@ -90,6 +91,7 @@
 		F3067F8EE57A4D4D84A9CE1B /* MoodMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C244BAAC67394F2F8CD60BB5 /* MoodMapTests.swift */; };
 		65AFAF43C0624F9DB22F9C13 /* MoodRulesAuditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12B1809AECE94143B0104981 /* MoodRulesAuditTests.swift */; };
 		EEE62F4A2D824127B260D5C9 /* MoodCheckerCoverageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A144B68D51824B6DA82251DE /* MoodCheckerCoverageTests.swift */; };
+		AA11000000000000000000A1 /* SentenceDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11000000000000000000A2 /* SentenceDataTests.swift */; };
 		9F19F3D1CAAE4739B2210B9F /* SearchRankingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82B012114424BFFA1827B8E /* SearchRankingTests.swift */; };
 		A1B2C3D4E5F60718293A4B70 /* VerbUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B60 /* VerbUsage.swift */; };
 		A1B2C3D4E5F60718293A4B71 /* VerbUsageData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B61 /* VerbUsageData.swift */; };
@@ -159,6 +161,7 @@
 		2773AC78DDD538241E1D861F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		F648AE9DD9A31E2445AB7080 /* ConjugationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConjugationView.swift; sourceTree = "<group>"; };
 		968D5754378B53E36C74817D /* RecentWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentWords.swift; sourceTree = "<group>"; };
+		AA11000000000000000000B2 /* sentences.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = sentences.tsv; sourceTree = "<group>"; };
 		B3C38A555A559A897F6EE015 /* extras.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = extras.tsv; sourceTree = "<group>"; };
 		6EE843D21B1F70748A414EF5 /* TenseExamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TenseExamples.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B05 /* SubjunctiveRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjunctiveRules.swift; sourceTree = "<group>"; };
@@ -191,6 +194,7 @@
 		A1B2C3D4E5F60718293A4B40 /* DrillSentencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillSentencesTests.swift; sourceTree = "<group>"; };
 		C244BAAC67394F2F8CD60BB5 /* MoodMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodMapTests.swift; sourceTree = "<group>"; };
 		12B1809AECE94143B0104981 /* MoodRulesAuditTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodRulesAuditTests.swift; sourceTree = "<group>"; };
+		AA11000000000000000000A2 /* SentenceDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentenceDataTests.swift; sourceTree = "<group>"; };
 		A144B68D51824B6DA82251DE /* MoodCheckerCoverageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodCheckerCoverageTests.swift; sourceTree = "<group>"; };
 		D82B012114424BFFA1827B8E /* SearchRankingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchRankingTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B60 /* VerbUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerbUsage.swift; sourceTree = "<group>"; };
@@ -205,6 +209,7 @@
 				2866CF6C7C986AB50523B34B /* ProgressStore.swift */,
 				968D5754378B53E36C74817D /* RecentWords.swift */,
 				B3C38A555A559A897F6EE015 /* extras.tsv */,
+				AA11000000000000000000B2 /* sentences.tsv */,
 				6EE843D21B1F70748A414EF5 /* TenseExamples.swift */,
 				A1B2C3D4E5F60718293A4B61 /* VerbUsageData.swift */,
 				A1B2C3D4E5F60718293A4B60 /* VerbUsage.swift */,
@@ -343,6 +348,7 @@
 				D000461D413A44E8AA41B410 /* PorParaEngineTests.swift */,
 				12B1809AECE94143B0104981 /* MoodRulesAuditTests.swift */,
 				A144B68D51824B6DA82251DE /* MoodCheckerCoverageTests.swift */,
+				AA11000000000000000000A2 /* SentenceDataTests.swift */,
 				D82B012114424BFFA1827B8E /* SearchRankingTests.swift */,
 				A1B2C3D4E5F60718293A4B30 /* DrillSubjectsTests.swift */,
 			);
@@ -432,6 +438,7 @@
 			files = (
 				26B5E635A87F5B61E2BA82E3 /* Assets.xcassets in Resources */,
 				1A301CC683839C318A0C2A86 /* extras.tsv in Resources */,
+				AA11000000000000000000B1 /* sentences.tsv in Resources */,
 				B576A8BE372787D40F34D546 /* lexicon.tsv in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -531,6 +538,7 @@
 				D690A1D292D44A84887C9182 /* PorParaEngineTests.swift in Sources */,
 				65AFAF43C0624F9DB22F9C13 /* MoodRulesAuditTests.swift in Sources */,
 				EEE62F4A2D824127B260D5C9 /* MoodCheckerCoverageTests.swift in Sources */,
+				AA11000000000000000000A1 /* SentenceDataTests.swift in Sources */,
 				9F19F3D1CAAE4739B2210B9F /* SearchRankingTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B31 /* DrillSubjectsTests.swift in Sources */,
 			);

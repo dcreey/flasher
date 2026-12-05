@@ -31,7 +31,7 @@ final class MoodCheckerCoverageTests: XCTestCase {
         return out
     }
 
-    func testReport() {
+    func testReport() throws {
         var report = "LEARN WRONG ANSWERS NOT FLAGGED\n"
         var missed = 0, total = 0
         for item in MoodMap.items where item.kind == .form {
@@ -63,7 +63,7 @@ final class MoodCheckerCoverageTests: XCTestCase {
         }
         correct += MoodMap.briefings.values.flatMap { $0.examples.map(\.spanish) }
         correct += MoodTriggers.all.flatMap { [$0.indicative, $0.subjunctive].compactMap { $0 } }
-        correct += SeedData.handcraftedSentenceMap.values.flatMap { $0.map(\.1) }
+        correct += try SentenceDataTests.craftedSentences().values.flatMap { $0.map(\.1) }
         var falseFlags = 0
         for text in Set(correct).sorted() {
             for issue in SpanishChecker.moodIssues(text) where issue.kind != .tip { falseFlags += 1; report += "\(text)\t<<< \(issue.message)\n" }
@@ -132,7 +132,7 @@ final class MoodCheckerCoverageTests: XCTestCase {
 
     /// Correct Spanish isn't flagged: every Learn answer, explanation example and trigger example, and the dictionary's example
     /// sentences (some of which are subtitles with real mistakes, listed here after review).
-    func testCorrectSpanishIsNotFlagged() {
+    func testCorrectSpanishIsNotFlagged() throws {
         var curated: [String] = []
         for item in MoodMap.items {
             switch item.kind {
@@ -158,7 +158,7 @@ final class MoodCheckerCoverageTests: XCTestCase {
             "Y podríamos normalizar el área para que es igual a uno.", "Y si nos enchufe x = dos en aquí, ¿qué obtenemos?",
             "Y si podría estar en el encintado del retiro de equipaje?", "¿Desea que me hacen ser un hipócrita?", "¿Y si él -¡bendito sea!corre hacia mí?",
         ]
-        let corpus = Set(SeedData.handcraftedSentenceMap.values.flatMap { $0.map(\.1) })
+        let corpus = Set(try SentenceDataTests.craftedSentences().values.flatMap { $0.map(\.1) })
         let flagged = corpus.sorted().filter { !SpanishChecker.moodIssues($0).filter { $0.kind != .tip }.isEmpty }
         XCTAssertEqual(flagged.filter { !knownMistakes.contains($0) }, [], "correct dictionary sentences flagged")
         XCTAssertGreaterThan(corpus.count, 10_000)

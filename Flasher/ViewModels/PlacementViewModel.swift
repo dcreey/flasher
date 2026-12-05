@@ -5,7 +5,7 @@ import Observation
 final class PlacementViewModel {
     private let store: ProgressStore
     private let allWords: [Word]
-    private let sentencesByWord: [String: [VocabSentence]]
+    private let sentencesByWord: SentenceIndex
 
     // Per-level state
     private var currentLevel: Int = 0

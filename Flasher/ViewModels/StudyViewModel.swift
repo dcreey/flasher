@@ -18,7 +18,7 @@ final class StudyViewModel {
 
     private let store: ProgressStore
     private let allWords: [Word]
-    private let sentencesByWord: [String: [VocabSentence]]
+    private let sentencesByWord: SentenceIndex
 
     private static let footWords: Set<String> = [
         "pie", "zapato", "bota", "calcetín", "calceta", "tobillo", "talón", "torcedura"

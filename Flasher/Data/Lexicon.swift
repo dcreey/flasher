@@ -1,5 +1,20 @@
 import Foundation
 
+/// `items.map(transform)` spread over the device's cores, keeping the order. For large lists built at launch.
+func parallelMap<T, U>(_ items: [T], minimumChunk: Int = 2000, _ transform: (T) -> U) -> [U] {
+    let chunks = min(ProcessInfo.processInfo.activeProcessorCount, max(1, items.count / minimumChunk))
+    if chunks <= 1 { return items.map(transform) }
+    let size = (items.count + chunks - 1) / chunks
+    var results = [[U]](repeating: [], count: chunks)
+    results.withUnsafeMutableBufferPointer { out in
+        DispatchQueue.concurrentPerform(iterations: chunks) { chunk in
+            let low = chunk * size, high = min(low + size, items.count)
+            if low < high { out[chunk] = items[low..<high].map(transform) }
+        }
+    }
+    return results.flatMap { $0 }
+}
+
 /// One meaning of a word. Meanings used in the target country are flagged and sorted first.
 struct Sense: Hashable {
     let text: String
@@ -56,6 +71,12 @@ struct LocalMeaning: Hashable {
     let partOfSpeech: PartOfSpeech?
 }
 
+/// One line of lexicon.tsv, read.
+private enum LexiconRow {
+    case word(String, Meaning, Int)
+    case derived(String, String, String)
+}
+
 /// The bundled dictionary: Wiktionary entries that are also attested in real subtitle text, ordered by frequency.
 /// Words from the original flashcard set keep their own entries; everything else is dictionary-only.
 final class Lexicon {
@@ -98,20 +119,28 @@ final class Lexicon {
 
         if let url = Bundle.main.url(forResource: "lexicon", withExtension: "tsv"),
            let text = try? String(contentsOf: url, encoding: .utf8) {
-            for line in text.split(separator: "\n") {
+            // Each line is read on its own, spread over the cores, then the rows are merged in file order
+            let rows: [LexiconRow?] = parallelMap(text.split(separator: "\n")) { line in
                 let cols = line.split(separator: "\t", omittingEmptySubsequences: false)
                 switch cols.first.map(String.init) ?? "" {
                 case "W" where cols.count >= 6:
-                    guard let pos = Self.partOfSpeech(String(cols[2])) else { continue }
-                    let word = String(cols[1])
+                    guard let pos = Self.partOfSpeech(String(cols[2])) else { return nil }
                     let gender = cols[3].isEmpty ? nil : String(cols[3])
                     let senses = cols[5].components(separatedBy: " ¦ ").map { Sense(raw: $0) }
-                    meanings[word, default: []].append(Meaning(partOfSpeech: pos, gender: gender, senses: senses))
-                    if firstRank[word] == nil { firstRank[word] = Int(cols[4]) ?? Int.max }
+                    return .word(String(cols[1]), Meaning(partOfSpeech: pos, gender: gender, senses: senses), Int(cols[4]) ?? Int.max)
                 case "D" where cols.count >= 4:
-                    derived[String(cols[1]).searchKey] = (String(cols[2]), String(cols[3]))
+                    return .derived(String(cols[1]).searchKey, String(cols[2]), String(cols[3]))
                 default:
-                    break
+                    return nil
+                }
+            }
+            for case let row? in rows {
+                switch row {
+                case let .word(word, meaning, rank):
+                    meanings[word, default: []].append(meaning)
+                    if firstRank[word] == nil { firstRank[word] = rank }
+                case let .derived(form, base, kind):
+                    derived[form] = (base, kind)
                 }
             }
         }
@@ -131,19 +160,19 @@ final class Lexicon {
 
         let newHeadwords = meaningsByWord.keys.filter { byID[$0] == nil }
             .sorted { (firstRank[$0] ?? .max, $0) < (firstRank[$1] ?? .max, $1) }
-        var extras: [Word] = []
-        extras.reserveCapacity(newHeadwords.count)
-        for (index, headword) in newHeadwords.enumerated() {
+        // Each headword's Word is made on its own, spread over the cores, then added in order
+        let made: [Word?] = parallelMap(Array(newHeadwords.enumerated())) { index, headword in
             let blocks = meanings(for: headword, country: country)
-            guard let first = blocks.first else { continue }
+            guard let first = blocks.first else { return nil }
             // The headline follows the block holding a local meaning, if there is one
             let main = blocks.first { $0.senses.contains { $0.isLocal } } ?? first
             let gender = main.gender == "m" || main.gender == "f" ? main.gender : nil
-            let word = Word(order: originalCount + index, spanish: headword,
-                            english: Self.summary(of: main.senses, headword: headword), partOfSpeech: main.partOfSpeech, gender: gender)
-            extras.append(word)
-            byID[headword] = word
+            return Word(order: originalCount + index, spanish: headword,
+                        english: Self.summary(of: main.senses, headword: headword), partOfSpeech: main.partOfSpeech, gender: gender)
         }
+        var extras: [Word] = []
+        extras.reserveCapacity(made.count)
+        for word in made { if let word { extras.append(word); byID[word.spanish] = word } }
         return Words(extra: extras, all: deck + extras, byID: byID)
     }
 

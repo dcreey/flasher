@@ -4,11 +4,24 @@ import SwiftUI
 struct FlasherApp: App {
     init() {
         Self.skipWelcomeForExistingUsers()
-        // Load the bundled dictionary and build the search index before the first search
-        Task.detached(priority: .utility) {
-            DictionaryIndex.warmUp(); _ = Extras.shared; _ = VerbForms.index; VerbForms.warmUp()
-            // The first plural / pronoun-phrase search would otherwise build these tables while the user waits
-            _ = DictionaryIndex.nounsWithForm("casas"); _ = Clitics.resolvePhrase("me gusta")
+        // Everything the first search and the first word page would otherwise build while the user waits is built now,
+        // on several background threads at once. Each table is built once and shared, so a thread that needs one
+        // another is building just waits for it.
+        Task.detached(priority: .utility) {   // the search index
+            DictionaryIndex.warmUp()
+            _ = DictionaryIndex.nounsWithForm("casas")
+        }
+        Task.detached(priority: .utility) {   // verb forms, and the pronoun-attached verbs built from them
+            _ = VerbForms.index; VerbForms.warmUp()
+            _ = Clitics.resolvePhrase("me gusta")
+        }
+        Task.detached(priority: .utility) {   // what a word page reads
+            _ = Extras.shared
+            _ = SeedData.sentencesByWord["hablar"]; _ = WordLinks.linked("hablar con ella")
+            _ = MoodTriggers.byKey; _ = PersonNouns.feminine; _ = PersonNouns.masculine
+            if let verb = Lexicon.shared.wordsByID["hablar"] {
+                _ = RelatedForms.find(for: verb); _ = PhraseVerb.find(for: verb); _ = DiminutiveResolver.resolve("casa")
+            }
         }
     }
 
