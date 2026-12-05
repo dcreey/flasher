@@ -107,9 +107,58 @@ enum DictionaryIndex {
         /// part of speech and the target country's meanings, then 1, 2… for later meanings ("test" is prueba's 2nd).
         let terms: [String: Int]
         let termList: [String]
-        let englishText: String
+        let englishText: [UInt8]
         let fuzzy: [[UInt8]]              // Spanish headword first, then English terms
         let diminutive: Diminutive?
+    }
+
+    /// Many byte strings in one buffer, each followed by a 0 byte, searched with memmem instead of String scans.
+    private struct FlatText {
+        let bytes: [UInt8]
+        let starts: [Int]   // starts[i] is where string i begins; starts.last is the total length
+
+        init(_ items: [[UInt8]]) {
+            var bytes: [UInt8] = []
+            var starts: [Int] = []
+            bytes.reserveCapacity(items.reduce(0) { $0 + $1.count + 1 })
+            for item in items { starts.append(bytes.count); bytes.append(contentsOf: item); bytes.append(0) }
+            starts.append(bytes.count)
+            self.bytes = bytes
+            self.starts = starts
+        }
+
+        /// The entry holding the byte at `offset`.
+        private func entry(at offset: Int) -> Int {
+            var low = 0, high = starts.count - 1
+            while high - low > 1 { let mid = (low + high) / 2; if starts[mid] <= offset { low = mid } else { high = mid } }
+            return low
+        }
+
+        /// Ascending indexes of the strings containing `needle`.
+        func entriesContaining(_ needle: [UInt8]) -> [Int] {
+            guard !needle.isEmpty else { return [] }
+            var result: [Int] = []
+            bytes.withUnsafeBufferPointer { hay in
+                needle.withUnsafeBufferPointer { pin in
+                    var offset = 0
+                    while offset < hay.count, let found = memmem(hay.baseAddress! + offset, hay.count - offset, pin.baseAddress!, pin.count) {
+                        let at = hay.baseAddress!.distance(to: found.assumingMemoryBound(to: UInt8.self))
+                        let i = entry(at: at)
+                        result.append(i)
+                        offset = starts[i + 1]
+                    }
+                }
+            }
+            return result
+        }
+
+        func hasPrefix(_ i: Int, _ prefix: [UInt8]) -> Bool {
+            let length = starts[i + 1] - 1 - starts[i]
+            guard prefix.count <= length else { return false }
+            return bytes.withUnsafeBufferPointer { memcmp($0.baseAddress! + starts[i], prefix, prefix.count) == 0 }
+        }
+
+        func hasPrefixThenSpace(_ i: Int, _ prefix: [UInt8]) -> Bool { hasPrefix(i, prefix + [32]) }
     }
 
     /// The entries plus lookup tables, so the strongest matches are found without scanning every word.
@@ -123,6 +172,9 @@ enum DictionaryIndex {
         let spanish: [String: [Int]]
         /// Every English term, sorted, so a prefix is a binary search instead of a scan.
         let sortedTerms: [(term: String, entry: Int, position: Int)]
+        /// Every headword, and every entry's English text, flattened into one byte buffer (entries separated by a 0 byte) so a scan is a memmem.
+        let spanishBytes: FlatText
+        let englishBytes: FlatText
     }
 
     private static var entries: [Entry] { indexCache.current.entries }
@@ -151,9 +203,9 @@ enum DictionaryIndex {
                 }
             }
             let spanish = word.spanish.searchKey
-            let termList = terms.sorted { $0.value < $1.value }.map(\.key)
+            let termList = terms.sorted { ($0.value, $0.key) < ($1.value, $1.key) }.map(\.key)
             let fuzzyTerms = [Array(spanish.utf8)] + termList.prefix(12).map { Array($0.utf8) }
-            return Entry(word: word, spanish: spanish, terms: terms, termList: termList, englishText: text.joined(separator: " ¦ ").searchKey,
+            return Entry(word: word, spanish: spanish, terms: terms, termList: termList, englishText: Array(text.joined(separator: " ¦ ").searchKey.utf8),
                          fuzzy: fuzzyTerms, diminutive: DiminutiveResolver.resolve(word.spanish))
         }
         var english: [String: [(entry: Int, position: Int)]] = [:]
@@ -173,7 +225,8 @@ enum DictionaryIndex {
         var sortedTerms: [(term: String, entry: Int, position: Int)] = []
         for (term, hits) in english { for hit in hits { sortedTerms.append((term, hit.entry, hit.position)) } }
         sortedTerms.sort { $0.term < $1.term }
-        return Index(entries: entries, english: english, englishWords: englishWords, spanish: spanish, sortedTerms: sortedTerms)
+        return Index(entries: entries, english: english, englishWords: englishWords, spanish: spanish, sortedTerms: sortedTerms,
+                     spanishBytes: FlatText(entries.map { Array($0.spanish.utf8) }), englishBytes: FlatText(entries.map(\.englishText)))
     }
 
     /// Every plural and other-sex form of a noun, so "profesoras" finds profesor.
@@ -340,14 +393,19 @@ enum DictionaryIndex {
         }
         // Spanish prefixes and substrings: a scan of the short headwords; skipped for one-letter queries
         if scope != .english, q.count >= 2 {
-            for (i, entry) in entries.enumerated() where matched[i].map({ $0.band > 2 }) ?? true {
-                if entry.spanish.hasPrefix(q) || bare.map(entry.spanish.hasPrefix) == true { consider(i, entry.spanish.hasPrefix(q + " ") ? 2 : 4, 0, 0) }
-                else if entry.spanish.contains(q) { consider(i, 6, 0, 0) }
+            let flat = index.spanishBytes
+            let qBytes = Array(q.utf8), qSpaced = qBytes + [32]
+            let bareBytes = bare.map { Array($0.utf8) }
+            let inside = Set(flat.entriesContaining(qBytes))
+            for i in 0..<entries.count {
+                let starts = flat.hasPrefix(i, qBytes) || (bareBytes.map { flat.hasPrefix(i, $0) } ?? false)
+                guard starts || inside.contains(i), matched[i].map({ $0.band > 2 }) ?? true else { continue }
+                if starts { consider(i, flat.hasPrefix(i, qSpaced) ? 2 : 4, 0, 0) } else { consider(i, 6, 0, 0) }
             }
         }
         // English text containing the query anywhere: the slowest scan, so only when the stronger matches are few
         if scope != .spanish, englishQuery.count >= 3, matched.count < 60 {
-            for (i, entry) in entries.enumerated() where matched[i] == nil && entry.englishText.contains(englishQuery) { consider(i, 6, 3, 1) }
+            for i in index.englishBytes.entriesContaining(Array(englishQuery.utf8)) where matched[i] == nil { consider(i, 6, 3, 1) }
         }
         // Misspellings only when the direct matches are few: a typo search over every word is the slowest part
         if maxTypos > 0, matched.count < 8 {
@@ -397,15 +455,15 @@ enum DictionaryIndex {
                 if !ranked.isEmpty { break }
             }
         }
+        // Each result's score is worked out once, not on every comparison
         return ranked
+            .map { item in (item, scores[item.hit.id] ?? weight(position: 0, order: item.hit.word.order)) }
             .sorted {
-                if $0.rank != $1.rank { return $0.rank < $1.rank }
-                let a = scores[$0.hit.id] ?? weight(position: 0, order: $0.hit.word.order)
-                let b = scores[$1.hit.id] ?? weight(position: 0, order: $1.hit.word.order)
-                if a != b { return a < b }
-                return $0.language < $1.language
+                if $0.0.rank != $1.0.rank { return $0.0.rank < $1.0.rank }
+                if $0.1 != $1.1 { return $0.1 < $1.1 }
+                return $0.0.language < $1.0.language
             }
-            .map(\.hit)
+            .map(\.0.hit)
     }
 
     /// "to stab — Pretérito, él / ella / usted": the tenses and persons the typed form is written in (the first two).
