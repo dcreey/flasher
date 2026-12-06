@@ -224,7 +224,7 @@ enum SpanishChecker {
             if !(map[key]?.contains(lower) ?? false) { map[key, default: []].append(lower) }
         }
         for word in Lexicon.shared.allWords { record(word.spanish) }
-        for form in VerbForms.index.keys { record(form) }
+        for form in VerbForms.index.accentedForms() { record(form) }
         return map
     }()
 

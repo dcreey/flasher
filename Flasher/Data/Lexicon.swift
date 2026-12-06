@@ -15,6 +15,37 @@ func parallelMap<T, U>(_ items: [T], minimumChunk: Int = 2000, _ transform: (T) 
     return results.flatMap { $0 }
 }
 
+/// A bundled tab-separated file read as bytes: lines and columns are found with memchr instead of by Character, which for a
+/// multi-megabyte file is several times faster, and each line is turned into its columns on one of the cores.
+enum TSVFile {
+    /// `transform` of every non-empty line's columns, in file order (nil when the file is missing).
+    static func rows<T>(resource: String, _ transform: ([String]) -> T?) -> [T?] {
+        guard let url = Bundle.main.url(forResource: resource, withExtension: "tsv"),
+              let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return [] }
+        return data.withUnsafeBytes { (raw: UnsafeRawBufferPointer) -> [T?] in
+            guard let base = raw.baseAddress else { return [] }
+            var lines: [Range<Int>] = []
+            var start = 0
+            while start < raw.count {
+                let end = memchr(base + start, 10, raw.count - start).map { base.distance(to: $0) } ?? raw.count
+                if end > start { lines.append(start..<end) }
+                start = end + 1
+            }
+            return parallelMap(lines) { line in
+                var columns: [String] = []
+                var from = line.lowerBound
+                while true {
+                    let tab = memchr(base + from, 9, line.upperBound - from).map { base.distance(to: $0) } ?? line.upperBound
+                    columns.append(String(decoding: UnsafeRawBufferPointer(start: base + from, count: tab - from), as: UTF8.self))
+                    if tab >= line.upperBound { break }
+                    from = tab + 1
+                }
+                return transform(columns)
+            }
+        }
+    }
+}
+
 /// One meaning of a word. Meanings used in the target country are flagged and sorted first.
 struct Sense: Hashable {
     let text: String
@@ -117,19 +148,17 @@ final class Lexicon {
         var firstRank: [String: Int] = [:]
         var derived: [String: (base: String, kind: String)] = [:]
 
-        if let url = Bundle.main.url(forResource: "lexicon", withExtension: "tsv"),
-           let text = try? String(contentsOf: url, encoding: .utf8) {
+        do {
             // Each line is read on its own, spread over the cores, then the rows are merged in file order
-            let rows: [LexiconRow?] = parallelMap(text.split(separator: "\n")) { line in
-                let cols = line.split(separator: "\t", omittingEmptySubsequences: false)
-                switch cols.first.map(String.init) ?? "" {
+            let rows: [LexiconRow?] = TSVFile.rows(resource: "lexicon") { cols in
+                switch cols.first ?? "" {
                 case "W" where cols.count >= 6:
-                    guard let pos = Self.partOfSpeech(String(cols[2])) else { return nil }
-                    let gender = cols[3].isEmpty ? nil : String(cols[3])
+                    guard let pos = Self.partOfSpeech(cols[2]) else { return nil }
+                    let gender = cols[3].isEmpty ? nil : cols[3]
                     let senses = cols[5].components(separatedBy: " ¦ ").map { Sense(raw: $0) }
-                    return .word(String(cols[1]), Meaning(partOfSpeech: pos, gender: gender, senses: senses), Int(cols[4]) ?? Int.max)
+                    return .word(cols[1], Meaning(partOfSpeech: pos, gender: gender, senses: senses), Int(cols[4]) ?? Int.max)
                 case "D" where cols.count >= 4:
-                    return .derived(String(cols[1]).searchKey, String(cols[2]), String(cols[3]))
+                    return .derived(cols[1].searchKey, cols[2], cols[3])
                 default:
                     return nil
                 }

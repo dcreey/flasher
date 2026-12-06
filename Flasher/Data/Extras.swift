@@ -33,17 +33,14 @@ final class Extras {
     private(set) var etymology: [String: String] = [:]
 
     private init() {
-        guard let url = Bundle.main.url(forResource: "extras", withExtension: "tsv"),
-              let text = try? String(contentsOf: url, encoding: .utf8) else { return }
-        func list(_ s: Substring) -> [String] { s.components(separatedBy: "¦") }
+        func list(_ s: String) -> [String] { s.components(separatedBy: "¦") }
         // Each line is read on its own, spread over the cores, then the rows are filed in order
-        let rows: [ExtrasRow?] = parallelMap(text.split(separator: "\n")) { line in
-            let cols = line.split(separator: "\t", omittingEmptySubsequences: false)
+        let rows: [ExtrasRow?] = TSVFile.rows(resource: "extras") { cols in
             guard cols.count >= 3 else { return nil }
-            let word = String(cols[1])
+            let word = cols[1]
             switch cols[0] {
             case "X" where cols.count >= 5:
-                return .example(word, Example(pos: String(cols[2]), spanish: String(cols[3]), english: String(cols[4])))
+                return .example(word, Example(pos: cols[2], spanish: cols[3], english: cols[4]))
             case "F":
                 let c = cols.map { list($0).filter { !$0.isEmpty } }
                 guard c.count >= 7 else { return nil }
@@ -55,7 +52,7 @@ final class Extras {
             case "V": return .derived(word, list(cols[2]))
             case "R": return .related(word, list(cols[2]))
             case "U": return .verbNouns(word, list(cols[2]))
-            case "T": return .etymology(word, String(cols[2]))
+            case "T": return .etymology(word, cols[2])
             default: return nil
             }
         }

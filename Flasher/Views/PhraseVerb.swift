@@ -4,38 +4,27 @@ import SwiftUI
 enum VerbForms {
     struct Slot { let infinitive: String; let tense: Tense; let person: Int }
 
-    private static let built: (forms: [String: [Slot]], gerunds: [String: String], participles: Set<String>, owners: [String: String]) = {
-        var map: [String: [Slot]] = [:]
-        var gerunds: [String: String] = [:]
-        var participles: Set<String> = []
-        var owners: [String: String] = [:]
-        // The verbs are conjugated spread over the cores; the tables are then filled in dictionary order
-        let verbs = Lexicon.shared.allWords.filter { $0.partOfSpeech == .infinitive }
-        let conjugations = parallelMap(verbs, minimumChunk: 200) { Conjugator.conjugate($0.spanish) }
-        for (word, conjugation) in zip(verbs, conjugations) {
-            guard let conjugation else { continue }
-            participles.insert(conjugation.participle.lowercased())
-            participles.insert(conjugation.gerund.lowercased())
-            // The plain verb owns the participle, not its reflexive twin or a phrase built on it
-            let participle = conjugation.participle.lowercased()
-            if !word.spanish.contains(" "), let owner = owners[participle] {
-                if owner.hasSuffix("se"), !word.spanish.hasSuffix("se") { owners[participle] = word.spanish }
-            } else if !word.spanish.contains(" ") {
-                owners[participle] = word.spanish
-            }
-            // First single-word verb wins: "dando" is dar's, not darse cuenta's
-            if !word.spanish.contains(" ") { gerunds[conjugation.gerund.searchKey] = gerunds[conjugation.gerund.searchKey] ?? word.spanish }
-            for (tense, forms) in conjugation.forms {
-                for (person, form) in forms.enumerated() {
-                    guard let form, !form.contains(" ") else { continue }
-                    map[form.lowercased(), default: []].append(Slot(infinitive: word.spanish, tense: tense, person: person))
+    /// The small tables (participles, gerunds, who owns each participle), read from the generated verbforms-extra.tsv:
+    /// "P" rows are participles and gerunds as written, "O" rows a participle and its verb, "G" rows an accent-free gerund and its verb.
+    private static let small: (gerunds: [String: String], participles: Set<String>, owners: [String: String]) = {
+        var gerunds: [String: String] = [:], participles: Set<String> = [], owners: [String: String] = [:]
+        if let url = Bundle.main.url(forResource: "verbforms-extra", withExtension: "tsv"),
+           let text = try? String(contentsOf: url, encoding: .utf8) {
+            for line in text.split(separator: "\n") {
+                let cols = line.split(separator: "\t", omittingEmptySubsequences: false)
+                switch (cols.first, cols.count) {
+                case ("P", 2): participles.insert(String(cols[1]))
+                case ("O", 3): owners[String(cols[1])] = String(cols[2])
+                case ("G", 3): gerunds[String(cols[1])] = String(cols[2])
+                default: break
                 }
             }
         }
-        return (map, gerunds, participles, owners)
+        return (gerunds, participles, owners)
     }()
 
-    static var index: [String: [Slot]] { built.forms }
+    /// Every form → its slots, read from the bundled verbforms.bin.
+    static var index: FormTable { FormTable.shared }
 
     /// The verb a form most likely belongs to: the plain one, before phrase verbs that share its forms ("echaron" is echar, not
     /// echar relajo or echar ganas), then the most common.
@@ -56,9 +45,14 @@ enum VerbForms {
     /// Forms with an accent or ñ, spelled without them → the forms ("apunalo" → apuñaló), for people who type without accents.
     private static let accentFree: [String: [String]] = {
         var map: [String: [String]] = [:]
-        for form in built.forms.keys where form.utf8.contains(where: { $0 > 127 }) { map[form.searchKey, default: []].append(form) }
+        for form in FormTable.shared.accentedForms() { map[form.searchKey, default: []].append(form) }
         return map
     }()
+
+    /// Every form that is spelled `key` once accents are removed: the form itself and the ones with accents or ñ.
+    static func forms(withKey key: String) -> [String] {
+        (index[key] != nil ? [key] : []) + (accentFree[key] ?? [])
+    }
 
     /// Builds the accent-free table ahead of the first search.
     static func warmUp() { _ = accentFree.count }
@@ -84,11 +78,11 @@ enum VerbForms {
     }
 
     /// Every participle and gerund as written ("tenido", "viendo"), which the form index doesn't hold.
-    static var nonFiniteForms: Set<String> { built.participles }
+    static var nonFiniteForms: Set<String> { small.participles }
     /// Participle as written → its verb ("comido" → comer, "dicho" → decir).
-    static var participleOwners: [String: String] { built.owners }
+    static var participleOwners: [String: String] { small.owners }
     /// Accent-free gerund → infinitive ("viendo" → ver).
-    static var gerunds: [String: String] { built.gerunds }
+    static var gerunds: [String: String] { small.gerunds }
 }
 
 /// The noun that names a verb's action or result: cobrar → el cobro, trabajar → el trabajo, beber → la bebida.
@@ -418,25 +412,34 @@ enum Clitics {
         return map
     }()
 
-    /// Accent-free command forms → the verbs and persons they are commands of ("dame" → dar, tú).
-    private static let imperatives: [String: [(infinitive: String, person: Int)]] = {
-        var map: [String: [(infinitive: String, person: Int)]] = [:]
-        for (form, slots) in VerbForms.index {
-            for slot in slots where slot.tense == .imperative { map[form.searchKey, default: []].append((slot.infinitive, slot.person)) }
-            // "vayámonos": the nosotros command is also the present subjunctive (vayamos + nos)
-            for slot in slots where slot.tense == .subjunctivePresent && slot.person == 3 { map[form.searchKey, default: []].append((slot.infinitive, 3)) }
+    /// Accent-free command forms → the verbs and persons they are commands of ("dame" → dar, tú). Read from the form table
+    /// when asked, not built up front.
+    struct Imperatives {
+        subscript(key: String) -> [(infinitive: String, person: Int)]? {
+            var found: [(infinitive: String, person: Int)] = []
+            for form in VerbForms.forms(withKey: key) {
+                for slot in VerbForms.index[form] ?? [] {
+                    if slot.tense == .imperative { found.append((slot.infinitive, slot.person)) }
+                    // "vayámonos": the nosotros command is also the present subjunctive (vayamos + nos)
+                    if slot.tense == .subjunctivePresent && slot.person == 3 { found.append((slot.infinitive, 3)) }
+                }
+            }
+            return found.isEmpty ? nil : found
         }
-        return map
-    }()
+    }
+    static let imperatives = Imperatives()
 
     /// Accent-free conjugated form → every verb, tense and person it can be (commands left out).
-    private static let finiteForms: [String: [(infinitive: String, tense: Tense, person: Int, shown: String)]] = {
-        var map: [String: [(infinitive: String, tense: Tense, person: Int, shown: String)]] = [:]
-        for (form, slots) in VerbForms.index {
-            for slot in slots where slot.tense != .imperative { map[form.searchKey, default: []].append((slot.infinitive, slot.tense, slot.person, form)) }
+    struct FiniteForms {
+        subscript(key: String) -> [(infinitive: String, tense: Tense, person: Int, shown: String)]? {
+            var found: [(infinitive: String, tense: Tense, person: Int, shown: String)] = []
+            for form in VerbForms.forms(withKey: key) {
+                for slot in VerbForms.index[form] ?? [] where slot.tense != .imperative { found.append((slot.infinitive, slot.tense, slot.person, form)) }
+            }
+            return found.isEmpty ? nil : found
         }
-        return map
-    }()
+    }
+    static let finiteForms = FiniteForms()
 
     /// A plain-words explanation when the pronouns in a query are in a combination Spanish doesn't use: "le lo", "lo me".
     static func correction(forQuery query: String) -> String? {
