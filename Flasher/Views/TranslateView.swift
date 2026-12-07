@@ -534,23 +534,7 @@ struct TranslateView: View {
                 // Missing language packs: the system asks to download them
                 try await session.prepareTranslation()
                 let response = try await session.translate(request.text)
-                // Typing carried on while this was translating: the newer text has its own translation coming
-                guard request.source == input.trimmingCharacters(in: .whitespacesAndNewlines) else { isWorking = false; return }
-                var text = response.targetText
-                if request.direction == .toSpanish { text = TranslationTraps.fixing(text, english: request.source) }
-                if request.direction == .toEnglish { text = TranslationTraps.fixingEnglish(text, spanish: request.source) }
-                var adjusted: [(String, String)] = []
-                if request.direction == .toSpanish {
-                    let local = CountryTranslation.localize(text)
-                    text = local.text
-                    adjusted = local.changes
-                }
-                output = Output(input: input, direction: request.direction, translation: text, readAs: request.readAs, adjusted: adjusted)
-                errorText = nil
-                if !focused { isEditing = false }
-                checkSpanish(request.direction == .toEnglish ? input : text)
-                backText = nil
-                if request.direction == .toEnglish { startBackTranslation(of: text) }
+                finish(request, translated: response.targetText)
             } catch {
                 needsDownload = error is TranslationError
                 errorText = needsDownload ? "Spanish and English need to be downloaded for offline translation." : error.localizedDescription
@@ -594,6 +578,8 @@ struct TranslateView: View {
         .overlay(alignment: .topTrailing) {
             if !input.isEmpty {
                 Button { input = ""; output = nil; errorText = nil; isEditing = true } label: { Image(systemName: "xmark.circle.fill") }
+                    .accessibilityLabel("Clear text")
+                    .accessibilityIdentifier("clear-input")
                     .foregroundStyle(.secondary)
                     .padding(10)
             }
@@ -623,7 +609,7 @@ struct TranslateView: View {
                 Text(output.direction == .toEnglish ? "English" : "Spanish · tap a word")
                     .font(.caption2.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
                 Spacer()
-                CopyButton(text: output.translation)
+                CopyButton(text: output.translation, identifier: "copy-translation")
             }
             if output.direction == .toSpanish {
                 Text(showChecks ? SpanishChecker.highlighted(WordLinks.linked(output.translation), text: output.translation, issues: issues) : WordLinks.linked(output.translation))
@@ -803,7 +789,7 @@ struct TranslateView: View {
             HStack {
                 Text(title).font(.caption2.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
                 Spacer()
-                if let copy { CopyButton(text: copy) }
+                if let copy { CopyButton(text: copy, identifier: "copy-card: \(title)") }
             }
             content()
         }
@@ -816,6 +802,27 @@ struct TranslateView: View {
         Label { Text("**\(title):** \(text)") } icon: { Image(systemName: symbol) }
             .font(.footnote)
             .foregroundStyle(.secondary)
+    }
+
+    /// Puts a finished translation on screen: the fixes for known translator slips, the country's wording, the Spanish checks.
+    private func finish(_ request: (text: String, direction: Direction, readAs: String?, source: String), translated: String) {
+        // Typing carried on while this was translating: the newer text has its own translation coming
+        guard request.source == input.trimmingCharacters(in: .whitespacesAndNewlines) else { isWorking = false; return }
+        var text = translated
+        if request.direction == .toSpanish { text = TranslationTraps.fixing(text, english: request.source) }
+        if request.direction == .toEnglish { text = TranslationTraps.fixingEnglish(text, spanish: request.source) }
+        var adjusted: [(String, String)] = []
+        if request.direction == .toSpanish {
+            let local = CountryTranslation.localize(text)
+            text = local.text
+            adjusted = local.changes
+        }
+        output = Output(input: input, direction: request.direction, translation: text, readAs: request.readAs, adjusted: adjusted)
+        errorText = nil
+        if !focused { isEditing = false }
+        checkSpanish(request.direction == .toEnglish ? input : text)
+        backText = nil
+        if request.direction == .toEnglish { startBackTranslation(of: text) }
     }
 
     /// Runs the Spanish checks off the main thread; the result replaces what was shown before.
@@ -838,6 +845,12 @@ struct TranslateView: View {
 
     private func startBackTranslation(of english: String) {
         backRequest = english
+        #if DEBUG
+        if TranslatorStub.isActive {
+            Task { try? await Task.sleep(for: .milliseconds(150)); if backRequest == english { backText = TranslatorStub.back(english) } }
+            return
+        }
+        #endif
         let next = TranslationSession.Configuration(source: Locale.Language(identifier: "en"), target: Locale.Language(identifier: "es"))
         if backConfiguration == next { backConfiguration?.invalidate() } else { backConfiguration = next }
     }
@@ -876,6 +889,14 @@ struct TranslateView: View {
             if !prepared.changes.isEmpty { readAs = prepared.text }
         }
         request = (sent, direction, readAs, text)
+        #if DEBUG
+        if TranslatorStub.isActive, let request {
+            // UI tests: a fixed phrase table stands in for Apple's translator, which the simulator doesn't have
+            let translated = TranslatorStub.translate(request.source, request.direction == .toEnglish)
+            Task { try? await Task.sleep(for: .milliseconds(150)); finish(request, translated: translated); isWorking = false }
+            return
+        }
+        #endif
         let next = TranslationSession.Configuration(source: direction.source, target: direction.target)
         if configuration == next { configuration?.invalidate() } else { configuration = next }
     }
@@ -886,11 +907,14 @@ struct TranslateView: View {
 final class CopyFeedback: ObservableObject {
     static let shared = CopyFeedback()
     @Published var count = 0
+    /// What was copied last (shown to UI tests through the toast's accessibility value).
+    @Published var lastText = ""
     private var hide: Task<Void, Never>?
     @Published var visible = false
 
     func copy(_ text: String) {
         UIPasteboard.general.string = text
+        lastText = text
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         count += 1
         withAnimation(.spring(duration: 0.25)) { visible = true }
@@ -918,6 +942,8 @@ struct CopiedToast: ViewModifier {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .allowsHitTesting(false)
                     .accessibilityAddTraits(.updatesFrequently)
+                    .accessibilityIdentifier("copied-toast")
+                    .accessibilityValue(feedback.lastText)
             }
         }
     }
@@ -926,6 +952,7 @@ struct CopiedToast: ViewModifier {
 /// A small "copy" button that confirms with a checkmark, a buzz and a "Copied" pill.
 struct CopyButton: View {
     let text: String
+    var identifier = "copy"
     @ObservedObject private var feedback = CopyFeedback.shared
     @State private var copied = false
 
@@ -944,5 +971,41 @@ struct CopyButton: View {
         .foregroundStyle(copied ? Color.green : Color.accentColor)
         .padding(.vertical, -6)
         .accessibilityLabel(copied ? "Copied" : "Copy text")
+        .accessibilityIdentifier(identifier)
     }
 }
+
+#if DEBUG
+/// For UI tests only (launch argument -UITestTranslator): a fixed table of translations in place of Apple's translator,
+/// which isn't available in the simulator. Debug builds only, so none of this is in the app that ships.
+enum TranslatorStub {
+    static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-UITestTranslator") }
+
+    /// Spanish typed, its English translation, and the Spanish the English comes back as.
+    private static let table: [(spanish: String, english: String, back: String)] = [
+        ("Cogí el autobús", "I took the bus", "Tomé el autobús"),
+        ("He comido en el restaurante", "I have eaten at the restaurant", "He comido en el restaurante"),
+        ("Voy a la tienda para comprar pan", "I'm going to the store to buy bread", "Voy a la tienda a comprar pan"),
+        ("No puede ser", "It can't be", "No puede ser"),
+        ("Te echo de menos", "I miss you", "Te extraño"),
+        ("El zumo está frío", "The juice is cold", "El jugo está frío"),
+        ("Necesito una pajita", "I need a straw", "Necesito un popote"),
+        ("Me gusta el ordenador", "I like the computer", "Me gusta la computadora"),
+        ("Hola", "Hello", "Hola"),
+        ("¿Cómo estás? ¡Muy bien!\nGracias", "How are you? Very well!\nThanks", "¿Cómo estás? ¡Muy bien!\nGracias"),
+        ("Te quiero 😀 \"mucho\" & más", "I love you 😀 \"a lot\" & more", "Te amo 😀 \"mucho\" & más"),
+        ("Ayer fui al mercado con mi madre. Compramos frutas, verduras y pan. Después comimos en un restaurante pequeño cerca de la plaza, donde la comida estaba deliciosa y el servicio fue muy amable. Al final, caminamos por el parque hasta que se hizo de noche.",
+         "Yesterday I went to the market with my mother. We bought fruit, vegetables and bread. Then we ate at a small restaurant near the square, where the food was delicious and the service was very friendly. In the end, we walked through the park until it got dark.",
+         "Ayer fui al mercado con mi madre. Compramos frutas, verduras y pan. Después comimos en un restaurante pequeño cerca de la plaza, donde la comida estaba deliciosa y el servicio fue muy amable. Al final, caminamos por el parque hasta que se hizo de noche."),
+    ]
+
+    /// The translation of `text`; unknown text comes back marked so a test can see it.
+    static func translate(_ text: String, _ toEnglish: Bool) -> String {
+        if toEnglish { return table.first { $0.spanish == text }?.english ?? "[EN] " + text }
+        return table.first { $0.english == text }?.spanish ?? "[ES] " + text
+    }
+
+    /// English put back into Spanish (the "another way to say it" check).
+    static func back(_ english: String) -> String { table.first { $0.english == english }?.back ?? "[ES] " + english }
+}
+#endif

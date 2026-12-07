@@ -13,3 +13,7 @@ This app does not collect any information or interact with any external services
 ## Spanish checker
 
 The Translate tab and the dictionary search use a small offline rules engine that points out Spanish mistakes. See [docs/spanish-checker/README.md](docs/spanish-checker/README.md) for what it checks, how to test it, and how to add a rule.
+
+## Testing
+
+Two suites: a fast unit suite to run before every push or TestFlight upload (`scripts/test-ci.sh`) and a simulator end-to-end suite to run before releasing to Apple (`scripts/test-integration.sh`). See [docs/TESTING.md](docs/TESTING.md).

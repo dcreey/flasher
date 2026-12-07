@@ -3,6 +3,12 @@ import SwiftUI
 @main
 struct FlasherApp: App {
     init() {
+        #if DEBUG
+        // UI tests (-UITestFreshInstall) start from an empty app: no progress, settings or recent words
+        if CommandLine.arguments.contains("-UITestFreshInstall"), let id = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: id)
+        }
+        #endif
         Self.skipWelcomeForExistingUsers()
         // Everything the first search and the first word page would otherwise build while the user waits is built now,
         // on several background threads at once. Each table is built once and shared, so a thread that needs one
