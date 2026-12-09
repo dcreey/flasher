@@ -40,6 +40,20 @@ enum MexicoWords {
         return map
     }()
 
+    /// What Mexico says → the Spain headwords it stands in for, for words that have no entry of their own:
+    /// "checar" → chequear. Only a single-word replacement counts ("agarrar; for a bus..." gives "agarrar", "el jugo" gives "jugo").
+    static let spokenAs: [String: [String]] = {
+        var map: [String: [String]] = [:]
+        for (spain, instead) in insteadOf {
+            var mexican = instead.split(separator: ";").first.map(String.init) ?? instead
+            for article in ["el ", "la ", "los ", "las "] where mexican.hasPrefix(article) { mexican.removeFirst(article.count) }
+            let key = mexican.trimmingCharacters(in: .whitespaces).searchKey
+            guard !key.isEmpty, !key.contains(" "), !key.contains("(") else { continue }
+            map[key, default: []].append(spain)
+        }
+        return map
+    }()
+
     /// Spain's "echar de menos": Mexico (and Colombia) say "extrañar". "te echo de menos" → "te extraño".
     static let echarDeMenos: [(String, String)] =
         verbForms("echar", "extrañar", esTail: " mucho de menos", mxTail: " mucho") + verbForms("echar", "extrañar", esTail: " de menos", mxTail: "")

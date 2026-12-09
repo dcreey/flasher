@@ -331,6 +331,15 @@ enum DictionaryIndex {
         for word in formWords where word.id != diminutive?.base.id {
             ranked.append((0, 0, SearchHit(word: word, diminutive: nil)))
         }
+        // "checar" has no entry of its own in Mexico: it is what Mexico says for chequear
+        if scope != .english, Country.current == .mexico, !q.contains(" "), index.spanish[q] == nil, let spain = MexicoWords.spokenAs[q] {
+            for id in spain {
+                guard let word = Lexicon.shared.wordsByID[id], !formWords.contains(where: { $0.id == id }) else { continue }
+                var hit = SearchHit(word: word, diminutive: nil)
+                hit.senseNote = "In Mexico: \(q)"
+                ranked.append((0, 0, hit))
+            }
+        }
         var formIDs = Set(formWords.map(\.id))
         // "apuñaló" / "hablamos": a conjugated form that isn't a word of its own leads to its verb, ahead of near-spellings
         if scope != .english, !q.contains(" "), index.spanish[q] == nil {

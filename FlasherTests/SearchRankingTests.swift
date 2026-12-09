@@ -97,3 +97,12 @@ final class SearchRankingTests: XCTestCase {
         XCTAssertGreaterThan(Double(withNoun) / Double(verbs.count), 0.7)
     }
 }
+
+/// Mexican wording that has no entry of its own still finds the word it replaces.
+final class MexicanAliasSearchTests: XCTestCase {
+    func testChecarFindsChequearAheadOfLookAlikes() {
+        UserDefaults.standard.set("mexico", forKey: AppSettings.countryKey)
+        let hits = DictionaryIndex.search("checar", scope: .all).map(\.word.spanish)
+        XCTAssertEqual(hits.first, "chequear", "got \(hits.prefix(5))")
+    }
+}
