@@ -943,3 +943,13 @@ final class DecirFutureTests: XCTestCase {
         XCTAssertEqual(WordLinks.resolve("tomaron")?.spanish, "tomar")
     }
 }
+
+/// Mexican verbs that have no dictionary entry of their own (only the Spain verb has) are still Spanish.
+final class MexicanVerbCheckerTests: XCTestCase {
+    func testChecarAndItsFormsAreNotFlagged() {
+        for text in ["Voy a checar el correo.", "Yo checo mi correo todos los días.", "Ella checa los precios.", "Ya checamos todo.", "Tienes que checarlo.", "Chéquelo, por favor.", "Estoy checando el motor.", "Lo checaron ayer.", "Checa esto."] {
+            let found = SpanishChecker.check(text).filter { $0.kind != .tip }
+            XCTAssertTrue(found.isEmpty, "\(text) → \(found.map { "\($0.kind.rawValue): \($0.found) — \($0.message)" })")
+        }
+    }
+}

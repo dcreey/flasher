@@ -242,6 +242,7 @@ enum SpanishChecker {
     static func isKnownWord(_ word: String) -> Bool {
         let lower = word.lowercased()
         if VerbForms.nonFiniteForms.contains(lower) { return true }
+        if MexicoWords.isMexicanOnlyVerbForm(lower) { return true }
         // tenida, tenidos, tenidas: the participle used as an adjective
         var participle = lower
         if participle.hasSuffix("s") { participle.removeLast() }

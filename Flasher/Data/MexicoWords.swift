@@ -54,6 +54,30 @@ enum MexicoWords {
         return map
     }()
 
+    /// Every form (accents and case ignored) of the verbs Mexico says that have no dictionary entry of their own, such as checar.
+    private static let mexicanOnlyVerbForms: Set<String> = {
+        var forms = Set<String>()
+        for key in spokenAs.keys where key.count > 3 && ["ar", "er", "ir"].contains(where: key.hasSuffix) && Lexicon.shared.wordsByID[key] == nil {
+            guard let c = Conjugator.conjugate(key) else { continue }
+            forms.insert(key); forms.insert(c.gerund.searchKey); forms.insert(c.participle.searchKey)
+            for column in c.forms.values { for form in column { if let form { forms.insert(form.searchKey) } } }
+        }
+        return forms
+    }()
+
+    private static let pronounEndings = ["nos", "les", "los", "las", "me", "te", "se", "os", "le", "lo", "la"]
+
+    /// True for "checar", "checamos", "chequé", "checarlo", "chéquelo": a form of a Mexican-only verb, with up to two pronouns attached.
+    static func isMexicanOnlyVerbForm(_ word: String) -> Bool {
+        var rest = word.searchKey
+        for _ in 0..<3 {
+            if mexicanOnlyVerbForms.contains(rest) { return true }
+            guard let ending = pronounEndings.first(where: { rest.hasSuffix($0) && rest.count > $0.count + 2 }) else { return false }
+            rest.removeLast(ending.count)
+        }
+        return false
+    }
+
     /// Spain's "echar de menos": Mexico (and Colombia) say "extrañar". "te echo de menos" → "te extraño".
     static let echarDeMenos: [(String, String)] =
         verbForms("echar", "extrañar", esTail: " mucho de menos", mxTail: " mucho") + verbForms("echar", "extrañar", esTail: " de menos", mxTail: "")
