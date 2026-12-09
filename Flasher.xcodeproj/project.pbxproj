@@ -106,6 +106,7 @@
 		EF04C7CDBF16A8256C111E95 /* DictionaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91DDECE69016EF3E306EE24A /* DictionaryView.swift */; };
 		F11DEB7453FABDD252E88D68 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77E01B548C53C09315DC6CF9 /* Foundation.framework */; };
 		F3067F8EE57A4D4D84A9CE1B /* MoodMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C244BAAC67394F2F8CD60BB5 /* MoodMapTests.swift */; };
+		F6B451B4C7CFDFCDE429D73E /* MexicanWordsAuditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3231771074BC53B64B34941E /* MexicanWordsAuditTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -141,6 +142,7 @@
 		285059FC3081408F90DEF7B3 /* PorParaEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PorParaEngine.swift; sourceTree = "<group>"; };
 		2866CF6C7C986AB50523B34B /* ProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressStore.swift; sourceTree = "<group>"; };
 		2C5A6618AF604076A7BA7FFE /* PorParaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PorParaView.swift; sourceTree = "<group>"; };
+		3231771074BC53B64B34941E /* MexicanWordsAuditTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MexicanWordsAuditTests.swift; sourceTree = "<group>"; };
 		374CC31A946F548CEB84BA86 /* RelatedForms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelatedForms.swift; sourceTree = "<group>"; };
 		3836E191B2653C2E5FF14105 /* Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extras.swift; sourceTree = "<group>"; };
 		38A3A4584BDD469FB7111133 /* PorParaCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PorParaCheckView.swift; sourceTree = "<group>"; };
@@ -429,6 +431,7 @@
 				B2942FD4D52F45EC77212B90 /* ProgressStoreTests.swift */,
 				A745C6643A83AC86094D859C /* StudyFlowTests.swift */,
 				5E69038EA0EB69F6EF106131 /* LanguageDataTests.swift */,
+				3231771074BC53B64B34941E /* MexicanWordsAuditTests.swift */,
 			);
 			path = FlasherTests;
 			sourceTree = "<group>";
@@ -567,6 +570,7 @@
 				5EDC11CD6C3643FBCA66A8E1 /* ProgressStoreTests.swift in Sources */,
 				474B1A8F232C3CC3137C0C2A /* StudyFlowTests.swift in Sources */,
 				6AEC09BB8B0B7EBB5D8324E0 /* LanguageDataTests.swift in Sources */,
+				F6B451B4C7CFDFCDE429D73E /* MexicanWordsAuditTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
